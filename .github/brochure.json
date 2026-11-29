@@ -1,0 +1,68 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "kind": "app",
+  "tagline": "Say the trade out loud. Let three gates decide when it fires.",
+  "summary": "IdiotProof turns a plain-English trade idea into a real, runnable strategy that a 24/7 Monitor evaluates against live market data, and it places an order only when the strategy's conditions, an LLM voter panel and a risk guard all agree.",
+  "pitchTitle": "Your edge, written down and watched while you sleep",
+  "pitch": [
+    "Most trading ideas start as a sentence: \"if NVDA pulls back to the 9 EMA in an uptrend with volume confirmation, go long with a 1% stop.\" IdiotProof takes that sentence and returns a strategy in IdiotScript, its fluent C# DSL, generated against a verb catalog reflected from the real DSL types so the model cannot invent syntax that does not compile.",
+    "Once a strategy is active, the Monitor inside the local Hub re-reads it from SQL about once a second and acts on it, premarket included. Nothing moves money on a single say-so: every order passes the strategy conditions, an explicit approval from a multi-LLM voter quorum and the Risk Guardian's stop, loss-limit and account-risk checks, and any one of them can block the fire with the reason written to the audit log.",
+    "It is built so you cannot route real capital by accident. The Sandbox broker is the default, paper trading is the next step, and live trading needs an explicit per-strategy choice. Every live order, live activation or live account change returns a preview and a single-use code bound to that exact intent, and nothing executes until you confirm it.",
+    "Everything is one `idiotproof <noun> <verb>` command away through a single local Hub, and the same operations are MCP tools, so you can drive the whole system by talking to Claude while the money path still stops for you."
+  ],
+  "audience": [
+    { "title": "Traders with a repeatable setup", "text": "Write the rule once in plain English and let the Monitor watch for it every second instead of you watching the chart at 4 AM." },
+    { "title": "Premarket gap traders", "text": "The Gapper buys a premarket gap and sells it before the opening bell, with stops, peak giveback and a hard sell-by time doing the work." },
+    { "title": "Developers who think in code", "text": "Author strategies directly in IdiotScript, backtest them on the same evaluation code the live Monitor runs, and script everything from the CLI." },
+    { "title": "People who want an AI co-pilot, not an AI with the keys", "text": "Ask Claude to chart a ticker, list strategies or stage an order; live money still waits for your confirmation code." }
+  ],
+  "features": [
+    { "title": "Three ways to author", "text": "A visual flowchart editor with one card per lifecycle phase, IdiotScript written by hand, or a plain-English description turned into a parse-checked strategy by Claude through MindAttic.Legion." },
+    { "title": "Three gates before money moves", "text": "Strategy conditions, an LLM voter quorum and the Risk Guardian must all clear. Any of them can veto, and every signal, veto and order lands in the audit log." },
+    { "title": "The Gapper", "text": "Queue a ticker, pick a profile and dial in gap %, volume, price band, stops, peak giveback and arm and sell-by times. Or paste a video transcript and review the plays it extracts; nothing queues until you click." },
+    { "title": "Safe by default", "text": "Sandbox fills first, paper next, live only by explicit per-strategy choice. Live actions need a single-use, 120-second code tied to exactly what was previewed." },
+    { "title": "See why it did or did not fire", "text": "Live per-condition progress such as `4/5, waiting on OnReclaim(9)`, a narrated Hub log and a full command ledger with secrets redacted." },
+    { "title": "Replays you can read", "text": "Replay a strategy over a past day and get a static page with minute candles, VWAP, entry and exit markers, a per-condition truth band and a payoffs table." },
+    { "title": "CLI and MCP over one catalog", "text": "Every action is one `[Operation]` class; the CLI flags, MCP tool schemas and generated docs are reflected from it, so they cannot drift apart." },
+    { "title": "Broad Alpaca coverage", "text": "Account, positions, orders, options, stocks and crypto data, reference data and live websocket streams, each reachable as a typed command through the Hub." },
+    { "title": "Research and learning", "text": "A ranked feed of high-impact events from SEC filings, news and Federal Register notices, a manual options desk with a \"real vs hype\" meter, and a Learning Center with live strategy examples." }
+  ],
+  "stepsTitle": "From an idea to a watched strategy",
+  "steps": [
+    { "title": "Describe it", "text": "Type the trade in plain English, build it as a flowchart, or write IdiotScript directly." },
+    { "title": "Rehearse it", "text": "Backtest or replay it over past days on the same code the live Monitor runs, or dry-run the Hub on a mock feed with no keys and no money." },
+    { "title": "Arm it on paper", "text": "Activate it against the Sandbox or a paper account; the Monitor checks it about once a second." },
+    { "title": "Let the gates decide", "text": "When conditions match, the LLM panel and the Risk Guardian get their say, and only then does an order go out." }
+  ],
+  "quickstart": {
+    "title": "Build it and start the Hub",
+    "text": "The .NET 10 SDK on Windows. Without broker keys the Monitor runs on a deterministic mock feed and orders go to the built-in Sandbox.",
+    "lang": "bash",
+    "code": "git clone https://github.com/mindattic/IdiotProof.git\ncd IdiotProof\ndotnet build IdiotProof.slnx\nidiotproof hub start\nidiotproof hub status\nidiotproof help"
+  },
+  "screenshots": [
+    { "src": "docs/images/replay-run.png", "caption": "A strategy replayed over one trading day: minute candles, VWAP, entry and exit markers, and a per-condition truth band underneath.", "alt": "Replay chart for a swing-reversal strategy with condition truth bands" },
+    { "src": "docs/images/gapper-user-guide.png", "caption": "The Gapper user guide served by the app: screen, buy, hold, rollover and flat.", "alt": "The IdiotProof Gapper user guide page" }
+  ],
+  "stack": ["C#", ".NET 10", "Blazor Server", "SQL Server", "Alpaca", "MCP"],
+  "ecosystem": {
+    "text": [
+      "IdiotProof leans on the MindAttic family for its plumbing. MindAttic.Legion runs the multi-LLM voter panel and the plain-English strategy generator, MindAttic.Vault keeps every broker key and token out of the repo and out of the database, and MindAttic.Helpers draws the Braille candle charts the CLI prints in your terminal."
+    ],
+    "related": [
+      { "name": "MindAttic.Legion", "text": "The multi-LLM voter panel" },
+      { "name": "MindAttic.Vault", "text": "Broker keys and tokens, kept out of the repo" },
+      { "name": "MindAttic.Helpers", "text": "Terminal candle charts and shared utilities" }
+    ]
+  },
+  "status": {
+    "stage": "Active development",
+    "headline": "Working toward Gapper paper arming",
+    "text": "The Hub, CLI and MCP server, the transaction gateway with live confirmation codes, and Gapper arming, tuning and replay are built, hardened by real paper runs. The current milestone lets the gapper study's surviving formation rule arm Gapper strategies on paper by itself, then runs a 20-trading-day paper shadow ending in a written go or no-go. Live gapper trading is deliberately out of scope until that verdict.",
+    "milestone": "Gapper strategies armed on paper by the study's formation rule, with a 20-day shadow report and a go / no-go verdict."
+  },
+  "callToAction": "Stop watching charts at 4 AM",
+  "links": [
+    { "label": "Browse the public replay archive", "url": "https://mindattic.com/idiotproof/replays/" }
+  ]
+}
