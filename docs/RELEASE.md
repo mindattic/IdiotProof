@@ -40,19 +40,20 @@ Each line is also a `tickets milestone check` (build | exists | harness | signof
 |---|---|---|---|
 | 900 | IP-T656 Formation arming on paper | The study's rule arms paper Gappers, catalysts classified, 20-day shadow verdict | IP-T659 Formation trigger arming (990), IP-T660 Catalyst classification (980), IP-T661 Paper shadow verdict (970) |
 | 800 | IP-T657 Local runtime and deploy | Hub on local SQL, deployed from R:, reliable | IP-T662 Local SQL defaults (890), IP-T663 R: deploy and run menu (880), IP-T664 Hub reliability (870) |
-| 700 | IP-T658 Gapper cause research | The missed month backfilled and one bounded cause-and-effect report | IP-T665 History backfill (790), IP-T666 Cause-and-effect report (780) |
+| 700 | IP-T658 Gapper cause research | The missed month backfilled and one bounded cause-and-effect report, then the milestone sign-off | IP-T665 History backfill (790), IP-T666 Cause-and-effect report (780), IP-T743 Polish and release MS-25 (770) |
+
+The milestones after this one, in build order, are in [SPEC.md §7](SPEC.md): MS-118 (1.1 Execution fidelity), MS-120
+(1.2 Live gappers and options) and MS-121 (2.0 Adaptive strategies, the finished product).
 
 ## 5. Out of scope (not before this milestone)
-- **Live BrokerMode for gappers** — only after the paper shadow verdict says go; a new milestone.
-- **Hosting on Hetzner or any server** — the Hub is a local, 127.0.0.1, per-user-Data-Protection process on local
-  SQL; nothing here serves the web (Azure was decommissioned 2026-11-26).
-- **Paid fundamentals vendor (float / short interest)** — the IP-T603 connectors stay off; fundamentals are a
-  candidate feature, not in the trading path.
-- **Options phase 2, shorts on a real account, multi-broker, Roslyn IdiotScript parser, adaptive auto-strategy
-  generation (Epic S)** — BIBLE §7 frontier items that do not serve the gapper paper loop.
-- **Open-ended research loops** — new gapper amendments, at-scale paper sweeps of the whole radar universe, the
-  after-hours forward test's final read (window ends 2027-01-29). Each is filed `proposed` if wanted later.
-- **Repo-wide exhaustive bug hunts** — real bugs are filed one at a time as fix tickets.
+Deferred to later milestones in [SPEC.md §7](SPEC.md):
+- **Live BrokerMode for formation gappers and the gapper short leg** — MS-120, only after the paper shadow says go.
+- **Fill reconciliation, order states as rows, shorts on a real paper account, authoring debts** — MS-118.
+- **Options phase 2** — MS-120. **Adaptive auto-strategy generation (Epic S)** — MS-121.
+
+Never in the product (permanent; [SPEC.md §2.2](SPEC.md)): hosting on a server, multi-broker adapters, a paid
+fundamentals vendor in the trading path, a Roslyn parser, a web or desktop UI, open-ended research loops (new
+amendments, whole-universe paper sweeps). Real bugs are filed one at a time as fix tickets, never by repo-wide hunts.
 
 ## 6. Current verified state
 - Hub, CLI and MCP over one reflected operation catalog, TransactionGateway and Live confirm codes (Epic W,
@@ -69,3 +70,5 @@ Each line is also a `tickets milestone check` (build | exists | harness | signof
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/BIBLE/docs/tickets; Legion vote: **Approve**, plurality quorum, 7 of 9 (strength 0.78). Dissent: one voter wanted IP-T647 (fundamentals vendor) kept as core; another flagged the Azure SQL code default, which IP-T667 already fixes. No revision applied.
 - Triage: 22 open → done 5 (IP-T628 + children IP-T637/638/639 in a60c22a8, IP-T501 in 75215fc7), duplicate 0, wont-do 8 (IP-T548, IP-T647, IP-T648, Hetzner IP-T649/650/651, containers IP-T447/632), kept 9; new tasks 3 (IP-T667 local SQL defaults, IP-T668 docs, IP-T669 shadow verdict). IP-T652/653/654 also stay under the cross-repo MAT-T293 / MAT-T261 trees.
+- 2026-11-30 — MAT-T360 consolidation (MAT-T376): 10 open → done 0, superseded 0, wont-do 0, kept 10; spec: built 45,
+  active 11, next milestones 17 stories (MS-118, MS-120, MS-121). One mis-filed feature (IP-T738) closed wont-do.

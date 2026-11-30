@@ -1084,7 +1084,7 @@ updated: 2026-10-03
 | IP-T652 | 2026-11-25 | feature | open | Move IdiotProof run.ps1 (344 lines) publishing of its Hub, Cli and Mcp exes (today C:\Apps\IdiotProof\{Hub,Cli,Mcp}) onto deploy-lib.ps1 with an override block, into R:\MindAttic\Apps\IdiotProof\{Debug,Release}\{Hub,Cli,Mcp}. Outcome: run.ps1 -Redeploy leaves all three exes per config | — |
 | IP-T653 | 2026-11-25 | feature | open | IdiotProof gets the shared 3-option menu and a generated run.bat (Run Debug/Release start the Hub as start.bat did), and anything in the repo that registers C:\Apps\IdiotProof (Cli on PATH, Mcp server registration, run.bat/start.bat) points at R:\. Outcome: the menu starts the Hub from R:\ and the repo no longer names C:\Apps\IdiotProof | — |
 | IP-T654 | 2026-11-25 | chore | open | Delete the old C:\Apps\IdiotProof deploy (Hub, Cli, Mcp, run.bat, start.bat) now that R:\MindAttic\Apps\IdiotProof runs. Outcome: the folder is gone | — |
-| IP-T655 | 2026-11-27 | chore | open | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: IdiotProof | — |
+| IP-T655 | 2026-11-27 | chore | closed | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: IdiotProof | 5969e8b3 |
 | IP-T656 | 2026-11-27 | feature | open | The gapper study's surviving formation rule arms Gapper strategies on Paper, catalysts are LLM-classified within a budget, and a 20-trading-day paper shadow ends in a written go/no-go | — |
 | IP-T657 | 2026-11-27 | feature | open | The Hub, Cli and Mcp run on local SQL by default, deploy to R:\MindAttic\Apps\IdiotProof through the shared run menu, and the Hub survives its known errors | — |
 | IP-T658 | 2026-11-27 | feature | open | Backfill the gapper history missed since the 5-year pull and write one bounded cause-and-effect report per docs/RESEARCH_PLAYBOOK.md | — |
@@ -1099,3 +1099,116 @@ updated: 2026-10-03
 | IP-T667 | 2026-11-27 | fix | open | Replace the deleted Azure SQL defaults in IdiotProof.Core/Hosting/CloudDatabases.cs (sql-mindattic-f65744) with local defaults matching the machine env (IdiotProof and IdiotProof_Research_GAP on (localdb)\MSSQLLocalDB, IdiotProof_History on localhost), keep env/config precedence, update the dotnet ef design-time factory and HubEndpoints sample text; build Core, Hub, Operations | — |
 | IP-T668 | 2026-11-27 | docs | open | README, BIBLE (Hub row, History DB, Data Protection) and tools/azure-provision.md stop describing Azure SQL / az login as the default: describe local SQL Server / LocalDB, retire azure-provision.md, regenerate the generated CLI/MCP docs if option help changes | — |
 | IP-T669 | 2026-11-27 | docs | open | After 20 trading days of paper arming, run the IP-T636 comparison report and write the go/no-go verdict on offering Live BrokerMode for formation gappers to docs/research/, linked from BIBLE section 7 | — |
+| IP-T670 | 2026-11-27 | feature | wont-do | MS-25 check #2 (exists) fails: Hub deployed to R:\MindAttic\Apps\IdiotProof\Release\Hub by run.ps1 -Redeploy | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
+| IP-T671 | 2026-11-27 | feature | wont-do | MS-25 check #4 (exists) fails: Paper shadow report and go/no-go verdict under docs/research | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
+| IP-T672 | 2026-11-29 | feature | closed | Replace the README-rendered GitHub Page with a marketing brochure (.github/brochure.json, shared Agency generator, MAT-T356) | 921ba93f |
+| IP-T673 | 2026-11-29 | chore | closed | README.md becomes the standard short pointer to the repo's MindAttic docs wiki page; its full content moves to docs/overview.md, the wiki front page (MAT-T355) | — |
+| IP-T674 | 2026-11-30 | feature | closed | Every order clears the Risk Guardian, the LLM voter panel and the TransactionGateway, with Live confirm codes | built: see docs/SPEC.md |
+| IP-T675 | 2026-11-30 | feature | closed | The final gate: stops, per-trade and account risk, daily circuit breaker, sizing | built: see docs/SPEC.md |
+| IP-T676 | 2026-11-30 | feature | closed | A trade with no stop, a wrong-side stop, a micro-stop or an absurdly wide stop is blocked | built: IP-US-A1/A2/A4: ValidateTrade_NoStopLoss_IsBlocked, ValidateTrade_StopTooTight_IsBlocked |
+| IP-T677 | 2026-11-30 | feature | closed | Per-trade, account-percent and daily-loss limits block a trade and suggest a size | built: IP-US-A3/A5/A6: RecordTradePnL_ThenValidateTrade_SameDay_ReflectsAccumulatedLoss |
+| IP-T678 | 2026-11-30 | feature | closed | Max quantity derives from the per-trade cap, account percent and remaining daily risk; good setups pass | built: IP-US-A7/A8: CalculateMaxQuantity_RespectsPerTradeCap |
+| IP-T679 | 2026-11-30 | feature | closed | A candidate fire is voted on by MindAttic.Legion's panel on the owner's key | built: see docs/SPEC.md |
+| IP-T680 | 2026-11-30 | feature | closed | Only an explicit approval quorum lets a fire through; a split, malformed ballot or dead panel blocks it | built: IP-US-K15: Vote_SplitPanel_FailsClosedToAbstain |
+| IP-T681 | 2026-11-30 | feature | closed | The gate votes on the owner's Claude key, falling back to the host key, never another user's | built: IP-US-K14: EachOwner_GetsTheirOwnKey_NeverAnotherUsers |
+| IP-T682 | 2026-11-30 | feature | closed | One gateway for every order, Live only with a single-use confirm code | built: see docs/SPEC.md |
+| IP-T683 | 2026-11-30 | feature | closed | Monitor, CLI and MCP orders, replaces, cancels and closes all go through the TransactionGateway | built: IP-US-W3, IP-LAW-12: Law12_NoProductionCode_CallsABrokerMutator_ButTheGateway |
+| IP-T684 | 2026-11-30 | feature | closed | A Live action previews and returns a single-use code bound to that exact order | built: IP-US-W4, IP-LAW-13: ManualLive_IssuesACode_ThenConfirmPlacesExactlyThatOrderOnce |
+| IP-T685 | 2026-11-30 | feature | closed | The Sandbox broker is the always-safe default; a user routes to Alpaca only with both keys | built: IP-US-K8, IP-LAW-3: BrokerRouterTests, Choose_MissingEitherKey_FallsThroughToGlobalDefault |
+| IP-T686 | 2026-11-30 | feature | closed | Describe a trade in prose, get a strict, validated strategy, and test it on past days | built: see docs/SPEC.md |
+| IP-T687 | 2026-11-30 | feature | closed | Prose to IdiotScript through Legion with a reflected verb catalog, diagnostics and fixes | built: see docs/SPEC.md |
+| IP-T688 | 2026-11-30 | feature | closed | Prose becomes parse-checked IdiotScript through Legion, with the verb catalog reflected from code | built: IP-US-E1, IP-LAW-4: StrategyScriptGeneratorTests |
+| IP-T689 | 2026-11-30 | feature | closed | Exact line/column diagnostics with a single correct fix where one exists; dsl validate fails closed | built: IP-US-H1, IP-T523: ScriptDiagnosticsTests |
+| IP-T690 | 2026-11-30 | feature | closed | Strict JSON canon, quarantine, sequences and stamps | built: see docs/SPEC.md |
+| IP-T691 | 2026-11-30 | feature | closed | The Monitor evaluates a versioned strict JSON canon; anything it cannot fully read is quarantined | built: IP-US-K11, IP-LAW-8: StrategyJsonTests |
+| IP-T692 | 2026-11-30 | feature | closed | A multi-step sequence is one strategy with NextSteps | built: IP-LAW-14: DslSequenceTests |
+| IP-T693 | 2026-11-30 | feature | closed | A strategy prints as a deterministic stamp that pastes back exactly | built: IP-US-W7: Stamp_IsDeterministic_ForTheSameCanon |
+| IP-T694 | 2026-11-30 | feature | closed | Day backtests on real minute bars with a per-candle condition table; indicator math | built: see docs/SPEC.md |
+| IP-T695 | 2026-11-30 | feature | closed | A chosen day's minute bars replay the strategy with a per-candle condition table and P&L summary | built: IP-US-C1..C5, J1..J3: BacktestDayRunnerTests |
+| IP-T696 | 2026-11-30 | feature | closed | RSI, EMA, ATR, MACD, VWAP, ADX and the rest compute correctly | built: IP-US-D1/D2: IdiotProof.Indicators.Tests |
+| IP-T697 | 2026-11-30 | feature | closed | One 24/7 Hub hosts the Monitor; the CLI and MCP server drive every capability through it | built: see docs/SPEC.md |
+| IP-T698 | 2026-11-30 | feature | closed | The Hub runs the supervised Monitor loop with a SQL leader lease | built: see docs/SPEC.md |
+| IP-T699 | 2026-11-30 | feature | closed | The Monitor survives failing ticks, writes a heartbeat and shuts down cleanly | built: IP-US-B1..B3, IP-LAW-5: SupervisedLoop tests |
+| IP-T700 | 2026-11-30 | feature | closed | Hub hosting with sp_getapplock leader lease, Windows Service option | built: IP-US-K9/W5: MonitorLeaderLeaseTests |
+| IP-T701 | 2026-11-30 | feature | closed | One operation catalog becomes CLI commands, MCP tools and docs | built: see docs/SPEC.md |
+| IP-T702 | 2026-11-30 | feature | closed | Every capability is one [Operation] that is a CLI command, an MCP tool and a doc entry | built: IP-US-W1: FromCatalog_EveryOperationBecomesOneUniquelyNamedTool |
+| IP-T703 | 2026-11-30 | feature | closed | Exit codes 0-4 and machine-readable corrections for usage errors | built: IP-US-W2, IP-T523: Codes_AreTheContractNumbers |
+| IP-T704 | 2026-11-30 | feature | closed | Every CLI and MCP call is ledgered with secrets redacted | built: IP-US-W6: CommandLedgerRepository_RedactsOnTheWayIn_AndListsNewestFirst |
+| IP-T705 | 2026-11-30 | feature | closed | agent bootstrap works offline; docs search/law/story/ticket answer from the project | built: IP-US-W8/W9: Bootstrap_WorksOffline |
+| IP-T706 | 2026-11-30 | feature | closed | Every Alpaca endpoint has an operation; fills and quotes stream through the Hub | built: IP-US-W10/W13: EveryInventoriedEndpoint_HasAnOperationThatExists |
+| IP-T707 | 2026-11-30 | feature | closed | README and docs never carry a key-shaped string or account id | built: IP-US-W11: ReadmeAndDocsCarryNoKeysOrAccountIdentifiers |
+| IP-T708 | 2026-11-30 | feature | closed | Buy the premarket gap at 4AM and sell it before the bell, tuned per ticker | built: see docs/SPEC.md |
+| IP-T709 | 2026-11-30 | feature | closed | Per-ticker dial-ins that reach the Monitor exactly | built: see docs/SPEC.md |
+| IP-T710 | 2026-11-30 | feature | closed | gapper arm queues up to 3 tickers with per-ticker profiles that survive a parser round trip | built: IP-US-K1: GapperScriptFactory_Script_SurvivesParserRoundTrip |
+| IP-T711 | 2026-11-30 | feature | closed | Gap conditions use the real previous close and fail closed; entries only inside the ET window | built: IP-US-K2/K3: IsGapUp_FailsClosed_WithoutPreviousClose |
+| IP-T712 | 2026-11-30 | feature | closed | Premarket orders, exit brain and the Monitor pipeline | built: see docs/SPEC.md |
+| IP-T713 | 2026-11-30 | feature | closed | Premarket orders are limit + DAY + extended_hours; Sandbox simulates fills | built: IP-US-K5: ExtendedHours_MarketOrder_IsRejectedLocally |
+| IP-T714 | 2026-11-30 | feature | closed | Sell-by, stops, peak-giveback and velocity exits flatten before the bell | built: IP-US-K4: GapperExitEvaluator tests; df21cf87, 7b157450, 008e28c3 |
+| IP-T715 | 2026-11-30 | feature | closed | The Monitor re-reads gappers every tick, fires through the gates and manages the position | built: IP-US-K6: MonitorWorkerHarnessTests |
+| IP-T716 | 2026-11-30 | feature | closed | A short clears the same gates, opens sell_to_open and covers buy_to_close on the Sandbox | built: IP-US-K13: ShortRoundTrip_OnTheSandboxBroker_OpensThenFlattens |
+| IP-T717 | 2026-11-30 | feature | closed | Replay, radar, momentum-arm and the formation recorder | built: see docs/SPEC.md |
+| IP-T718 | 2026-11-30 | feature | closed | Replay a past day with the live brain and apply the hindsight-tuned profile | built: IP-US-K12: GapperDayBacktesterTests |
+| IP-T719 | 2026-11-30 | feature | closed | The evening radar saves next-session gappers; momentum-arm arms Paper at 09:29 ET; daily retire | built: 45800636, d4ebd087 |
+| IP-T720 | 2026-11-30 | feature | closed | Live formation snapshots, time-of-day profile and the watch-only move-start shadow | built: 04392f84, a60c22a8 (IP-T628) |
+| IP-T721 | 2026-11-30 | feature | closed | Replay any strategy or family over past sessions into a SQL feature store | built: see docs/SPEC.md |
+| IP-T722 | 2026-11-30 | feature | closed | Replays persisted in SQL with a regenerable archive | built: see docs/SPEC.md |
+| IP-T723 | 2026-11-30 | feature | closed | Replay a saved strategy or an ad-hoc family over a past session with exact round trips | built: IP-US-R1/R2: ReplaysTheSavedGapper_PersistsTheRun_AndRendersItsPage |
+| IP-T724 | 2026-11-30 | feature | closed | ReplayRun rows regenerate the archive; scans auto-replay the morning movers | built: IP-US-R3/R4: RewritesEveryRunPageAndIndex_FromSql |
+| IP-T725 | 2026-11-30 | feature | closed | ML-ready features and strategy families | built: see docs/SPEC.md |
+| IP-T726 | 2026-11-30 | feature | closed | ReplayTrade/ReplayBar feature store and CSV export | built: IP-US-R5/R7: EveryRoundTrip_IsPersisted_WithItsFeatureRows |
+| IP-T727 | 2026-11-30 | feature | closed | Reversal, EMA break, RTH drive, RSI reversal, swing reversal and short fade families | built: IP-US-R6/R9..R12: ReplayFamilyBehaviorTests |
+| IP-T728 | 2026-11-30 | feature | closed | The system finds market-moving events and studies gappers on its own | built: see docs/SPEC.md |
+| IP-T729 | 2026-11-30 | feature | closed | A scheduled scan ranks filings, news and rule changes | built: see docs/SPEC.md |
+| IP-T730 | 2026-11-30 | feature | closed | The scheduled scan sweeps the watchlist and a rotating universe batch | built: IP-US-T1: TickerUniverseServiceTests |
+| IP-T731 | 2026-11-30 | feature | closed | Form 4, 8-K corporate actions, exchange rule changes and S&P index events as sober claims | built: IP-US-T2..T4/T6/U9: Form4ParserTests, RegulatoryScannerTests, IndexEventScannerTests |
+| IP-T732 | 2026-11-30 | feature | closed | Every claim gets a 0-100 score checked against what the stock did next | built: IP-US-T5/T8: SignificanceScorerTests, OutcomeBackfillServiceTests |
+| IP-T733 | 2026-11-30 | feature | closed | Catalyst intake and the pre-registered gapper study | built: see docs/SPEC.md |
+| IP-T734 | 2026-11-30 | feature | closed | News and filing wires ingested, deduped, pre-classified and scored as research rows | built: IP-T602, CatalystIngestorTests |
+| IP-T735 | 2026-11-30 | feature | closed | Pre-registered study with train/validation/holdout splits; H11 detector supported on validation | built: docs/research/gapper-study-2026-11.md, amendments 01-15 |
+| IP-T736 | 2026-11-30 | feature | closed | Every auto-generation decision captured and labelled with realized P&L, with calibration | built: IP-US-S4: ExhaustionOutcomeTests, CalibrationTests |
+| IP-T737 | 2026-11-30 | feature | closed | Calls and puts by hand, with premium, breakeven and real-vs-hype shown | built: see docs/SPEC.md |
+| IP-T738 | 2026-11-30 | feature | wont-do | p | MAT-T376 filing error: unnamed duplicate of the options feature |
+| IP-T739 | 2026-11-30 | feature | closed | OCC decoding, intrinsic/extrinsic split, Black-Scholes, wire format and Sandbox chain | built: see docs/SPEC.md |
+| IP-T740 | 2026-11-30 | feature | closed | OCC decode, real-vs-hype split, breakeven and a local Black-Scholes fair value and IV | built: IP-US-U1..U3: IntrinsicValueCalculatorTests, BlackScholesCalculatorTests |
+| IP-T741 | 2026-11-30 | feature | closed | Correct Alpaca options wire format, Sandbox chain and fills, level rules, manual options operations | built: IP-US-U4/U5/U12: AlpacaOptionsWireTests, SandboxOptionsTests, OptionsTradingLevelTests |
+| IP-T742 | 2026-11-30 | feature | closed | A held option near its extrinsic high with bullish research gets an informational take-profit hint | built: IP-US-U7: SellSignalEvaluatorTests |
+| IP-T743 | 2026-11-30 | feature | open | MS-25 fit and finish: docs current, deploy verified, owner sign-off on a paper-arming day | — |
+| IP-T744 | 2026-11-30 | feature | open | As the owner, I watch a trading day where the formation rule arms Gapper strategies on Paper from the R: Hub, and BIBLE, overview and RELEASE describe exactly what runs | — |
+| IP-T745 | 2026-11-30 | feature | open | Recorded fills, order states and shorts match the broker exactly | — |
+| IP-T746 | 2026-11-30 | feature | open | Entries and exits record the broker's actual fill, not the limit price | — |
+| IP-T747 | 2026-11-30 | feature | open | As a trader, my entry and exit prices and realized P&L come from the broker's actual fills, so the journal and the circuit breaker see real numbers | — |
+| IP-T748 | 2026-11-30 | feature | open | Pending, partially filled, cancelled and rejected orders are first-class SQL rows | — |
+| IP-T749 | 2026-11-30 | feature | open | As a trader, every order the Hub places is a row with its full state history, so a restart or a reconnect never loses a pending order | — |
+| IP-T750 | 2026-11-30 | feature | open | An accepted sell_to_open and a filled short covered by buy_to_close on a short-enabled paper account | — |
+| IP-T751 | 2026-11-30 | feature | open | As a trader, a short opens and covers on my real paper account, so the short path is proven beyond the Sandbox (owner hands-on: enable shorting, equity >= $2,000) | — |
+| IP-T752 | 2026-11-30 | feature | open | Known debts in strategy authoring and the schema are paid, and 1.1 ships | — |
+| IP-T753 | 2026-11-30 | feature | open | strategy from-text produces the canonical model JSON directly | — |
+| IP-T754 | 2026-11-30 | feature | open | As a trader, describing a strategy produces its strict JSON canon directly instead of text that is repaired in a loop | — |
+| IP-T755 | 2026-11-30 | feature | open | Web-only leftovers removed from the schema | — |
+| IP-T756 | 2026-11-30 | feature | open | As a maintainer, the unused UserPreferences.OpenStrategyTabs column and other web-only leftovers are removed by a migration | — |
+| IP-T757 | 2026-11-30 | feature | open | IdiotProof 1.1 fit and finish, docs current, owner sign-off | — |
+| IP-T758 | 2026-11-30 | feature | open | As the owner, I sign off 1.1 after a paper day whose records match the broker, with BIBLE, overview and SPEC current | — |
+| IP-T759 | 2026-11-30 | feature | open | Formation gappers move to Live only on a go verdict; the short leg follows on paper | — |
+| IP-T760 | 2026-11-30 | feature | open | Live BrokerMode offered for formation-armed gappers after the paper shadow says go | — |
+| IP-T761 | 2026-11-30 | feature | open | As a trader, formation-armed gappers can run Live, with confirm codes and all three gates, once the 20-day paper shadow verdict says go | — |
+| IP-T762 | 2026-11-30 | feature | open | The fade side of the gapper on paper, after the long exit survives the shadow | — |
+| IP-T763 | 2026-11-30 | feature | open | As a trader, the gapper's short leg (fade the failed gap) arms on Paper with the mirrored exit brain once the long exit has survived the paper shadow | — |
+| IP-T764 | 2026-11-30 | feature | open | Options go from manual single legs to a proven round trip, spreads and gated strategy legs | — |
+| IP-T765 | 2026-11-30 | feature | open | Fill-and-close of a paper option order in market hours | — |
+| IP-T766 | 2026-11-30 | feature | open | As a trader, a small paper option order fills and closes against my real paper account, proving the manual round trip (IP-US-U10) | — |
+| IP-T767 | 2026-11-30 | feature | open | Manual mleg spreads through the gateway | — |
+| IP-T768 | 2026-11-30 | feature | open | As a trader, I place and close a multi-leg spread (order_class mleg) by hand, with the combined premium, breakeven and max loss shown | — |
+| IP-T769 | 2026-11-30 | feature | open | Option legs in strategy schema v2 with IV/Greeks conditions and an options-aware Risk Guardian | — |
+| IP-T770 | 2026-11-30 | feature | open | As a trader, a strategy can hold an option leg in strict JSON schema v2, with IV and Greeks conditions in the catalog | — |
+| IP-T771 | 2026-11-30 | feature | open | As a trader, the Risk Guardian models option risk (max loss = premium for a long option) before the Monitor may fire any options order | — |
+| IP-T772 | 2026-11-30 | feature | open | IdiotProof 1.2 fit and finish, docs current, owner sign-off | — |
+| IP-T773 | 2026-11-30 | feature | open | As the owner, I sign off 1.2 after a Live formation day (or a recorded no-go) and a paper options round trip, with BIBLE section 3 updated for gated options strategies | — |
+| IP-T774 | 2026-11-30 | feature | open | Strategies generated per ticker from observed behaviour, once there is enough information (Epic S) | — |
+| IP-T775 | 2026-11-30 | feature | open | A standard start-of-period flow that generates only when the data has settled | — |
+| IP-T776 | 2026-11-30 | feature | open | As a trader, at the start of a period the system observes each candidate and generates a strategy only once it has enough information, never on the first thin minute (IP-US-S1) | — |
+| IP-T777 | 2026-11-30 | feature | open | Mean-reversion long at the low of day and fade short at the high of day | — |
+| IP-T778 | 2026-11-30 | feature | open | As a trader, the system arms a mean-reversion long when a stock plummets and a fade short when it soars, as generated templates through the three gates (IP-US-S2) | — |
+| IP-T779 | 2026-11-30 | feature | open | Stops, trailing, giveback and size fitted per ticker | — |
+| IP-T780 | 2026-11-30 | feature | open | As a trader, each generated strategy's stop, trailing, giveback and size come from the ticker's observed price tier, gap, volume and ATR (IP-US-S3) | — |
+| IP-T781 | 2026-11-30 | feature | open | The finished product: fit and finish, docs complete, owner sign-off | — |
+| IP-T782 | 2026-11-30 | feature | open | As the owner, I sign off IdiotProof 2.0, the finished product, with SPEC fully built and every doc current | — |

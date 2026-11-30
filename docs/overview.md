@@ -786,6 +786,13 @@ IdiotProof/
 - Tracked ticker: a cached `TrackedTicker` row (symbol, exchange, latest price) in the research scanner's universe, refreshed daily from Alpaca's asset list.
 - BrokerMode: the per-strategy routing choice (Paper, Live or Sandbox) that overrides the global account's paper/live flag for that strategy.
 
+## Scope
+
+[docs/SPEC.md](SPEC.md) is the complete product on paper: every epic, feature and story IdiotProof will have, built
+or not, each with its ticket ID and the milestone that delivers it, plus what is never in the product. The current
+finish line is [docs/RELEASE.md](RELEASE.md) (MS-25, Gapper paper arming); after it come 1.1 Execution fidelity, 1.2
+Live gappers and options, and 2.0 Adaptive strategies, the finished product.
+
 ## Limitations and roadmap
 
 These are verified in code or canon; the living version is `docs/BIBLE.md` section 7 ("Active frontier"), and the canon wins if they disagree.
