@@ -39,8 +39,8 @@ Each line is also a `tickets milestone check` (build | exists | harness | signof
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
 | 900 | IP-T656 Formation arming on paper | The study's rule arms paper Gappers, catalysts classified, 20-day shadow verdict | IP-T659 Formation trigger arming (990), IP-T660 Catalyst classification (980), IP-T661 Paper shadow verdict (970) |
-| 800 | IP-T657 Local runtime and deploy | Hub on local SQL, deployed from R:, reliable | IP-T662 Local SQL defaults (890), IP-T663 R: deploy and run menu (880), IP-T664 Hub reliability (870) |
-| 700 | IP-T658 Gapper cause research | The missed month backfilled and one bounded cause-and-effect report, then the milestone sign-off | IP-T665 History backfill (790), IP-T666 Cause-and-effect report (780), IP-T743 Polish and release MS-25 (770) |
+| 800 | IP-T657 Runs locally, reliably | Hub on local SQL, deployed from R:, reliable | IP-T662 Local SQL defaults (890), IP-T663 R: deploy and run menu (880), IP-T664 Hub reliability (870) |
+| 700 | IP-T658 Gapper causes understood | The missed month backfilled and one bounded cause-and-effect report, then the milestone sign-off | IP-T665 History backfill (790), IP-T666 Cause-and-effect report (780), IP-T743 Polish and release MS-25 (770) |
 
 The milestones after this one, in build order, are in [SPEC.md §7](SPEC.md): MS-118 (1.1 Execution fidelity), MS-120
 (1.2 Live gappers and options) and MS-121 (2.0 Adaptive strategies, the finished product).

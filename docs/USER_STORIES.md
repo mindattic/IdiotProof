@@ -1086,8 +1086,8 @@ updated: 2026-10-03
 | IP-T654 | 2026-11-25 | chore | open | Delete the old C:\Apps\IdiotProof deploy (Hub, Cli, Mcp, run.bat, start.bat) now that R:\MindAttic\Apps\IdiotProof runs. Outcome: the folder is gone | — |
 | IP-T655 | 2026-11-27 | chore | closed | Portfolio reset (MAT-T324): release charter (docs/RELEASE.md, one milestone), bible, and triage of every open ticket into epic>feature>task for: IdiotProof | 5969e8b3 |
 | IP-T656 | 2026-11-27 | feature | open | The gapper study's surviving formation rule arms Gapper strategies on Paper, catalysts are LLM-classified within a budget, and a 20-trading-day paper shadow ends in a written go/no-go | — |
-| IP-T657 | 2026-11-27 | feature | open | The Hub, Cli and Mcp run on local SQL by default, deploy to R:\MindAttic\Apps\IdiotProof through the shared run menu, and the Hub survives its known errors | — |
-| IP-T658 | 2026-11-27 | feature | open | Backfill the gapper history missed since the 5-year pull and write one bounded cause-and-effect report per docs/RESEARCH_PLAYBOOK.md | — |
+| IP-T657 | 2026-11-27 | feature | open | The Hub, Cli and Mcp run on local SQL, install and start like every MindAttic app, and the 24/7 Hub runs a trading day without errors | — |
+| IP-T658 | 2026-11-27 | feature | open | The gapper history is complete and one bounded report explains what precedes gapper days | — |
 | IP-T659 | 2026-11-27 | feature | open | formation-trigger.json filled from the surviving IP-T442 rule and the paper-only arming gate lifted | — |
 | IP-T660 | 2026-11-27 | feature | open | catalyst.intake.llmClassify on with a budget and the classification queue verified running | — |
 | IP-T661 | 2026-11-27 | feature | open | Live formation snapshots compared to backtest features over 20 trading days, with a report and a written go/no-go | — |
@@ -1181,10 +1181,10 @@ updated: 2026-10-03
 | IP-T749 | 2026-11-30 | feature | open | As a trader, every order the Hub places is a row with its full state history, so a restart or a reconnect never loses a pending order | — |
 | IP-T750 | 2026-11-30 | feature | open | An accepted sell_to_open and a filled short covered by buy_to_close on a short-enabled paper account | — |
 | IP-T751 | 2026-11-30 | feature | open | As a trader, a short opens and covers on my real paper account, so the short path is proven beyond the Sandbox (owner hands-on: enable shorting, equity >= $2,000) | — |
-| IP-T752 | 2026-11-30 | feature | open | Known debts in strategy authoring and the schema are paid, and 1.1 ships | — |
+| IP-T752 | 2026-11-30 | feature | open | Describing a strategy yields its canonical model directly, and the schema holds only what the product uses | — |
 | IP-T753 | 2026-11-30 | feature | open | strategy from-text produces the canonical model JSON directly | — |
 | IP-T754 | 2026-11-30 | feature | open | As a trader, describing a strategy produces its strict JSON canon directly instead of text that is repaired in a loop | — |
-| IP-T755 | 2026-11-30 | feature | open | Web-only leftovers removed from the schema | — |
+| IP-T755 | 2026-11-30 | feature | open | The schema carries only data the product reads | — |
 | IP-T756 | 2026-11-30 | feature | open | As a maintainer, the unused UserPreferences.OpenStrategyTabs column and other web-only leftovers are removed by a migration | — |
 | IP-T757 | 2026-11-30 | feature | open | IdiotProof 1.1 fit and finish, docs current, owner sign-off | — |
 | IP-T758 | 2026-11-30 | feature | open | As the owner, I sign off 1.1 after a paper day whose records match the broker, with BIBLE, overview and SPEC current | — |

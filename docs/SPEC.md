@@ -10,6 +10,8 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+
+**Place in the ecosystem:** A product (App) in `docs/ECOSYSTEM.md` §2.2: the owner's plain-English trading studio.
 IdiotProof turns a plain-English trade idea into a strict, validated strategy that a 24/7 Monitor inside one local
 Hub evaluates against live Alpaca data and fires only through three gates: the strategy's conditions, an LLM voter
 panel (MindAttic.Legion) and the Risk Guardian, with every order passing one TransactionGateway. It is for one owner
@@ -157,7 +159,7 @@ Legacy story IDs (`IP-US-*`) in [USER_STORIES.md](USER_STORIES.md) are cited as 
 - **S8.3.1 Shadow comparison** — IP-T636 — MS-25. Live formation snapshots compared against backtest features.
 - **S8.3.2 Go/no-go** — IP-T669 — MS-25. After 20 trading days, a written verdict on Live in `docs/research/`.
 
-### E9. Local runtime and deploy — IP-T657 — MS-25
+### E9. Runs locally, reliably — IP-T657 — MS-25
 #### F9.1 Local SQL defaults — IP-T662 — MS-25
 - **S9.1.1 Local code defaults** — IP-T667 — MS-25. `CloudDatabases.cs` names local SQL / LocalDB, never the deleted
   Azure server.
@@ -170,7 +172,7 @@ Legacy story IDs (`IP-US-*`) in [USER_STORIES.md](USER_STORIES.md) are cited as 
 - **S9.3.1 Long pulls don't time out** — IP-T645 — MS-25. A research pull no longer surfaces a 15 s HttpClient
   timeout as a Hub error.
 
-### E10. Gapper cause research — IP-T658 — MS-25
+### E10. Gapper causes understood — IP-T658 — MS-25
 #### F10.1 History backfill — IP-T665 — MS-25
 - **S10.1.1 Backfill the missed month** — IP-T640 — MS-25.
 #### F10.2 Cause-and-effect report — IP-T666 — MS-25
@@ -191,10 +193,10 @@ Legacy story IDs (`IP-US-*`) in [USER_STORIES.md](USER_STORIES.md) are cited as 
 - **S11.3.1 Prove shorts against Alpaca** — IP-T751 — MS-118. Owner hands-on first: enable shorting on the paper
   account (equity >= $2,000). Acceptance: a `sell_to_open` is accepted and a filled short covers by `buy_to_close`.
 
-### E12. Authoring debts — IP-T752 — MS-118
+### E12. Canonical strategy authoring — IP-T752 — MS-118
 #### F12.1 Model JSON from prose — IP-T753 — MS-118
 - **S12.1.1 From-text emits canon** — IP-T754 — MS-118. `strategy from-text` returns canonical JSON directly.
-#### F12.2 Schema cleanup — IP-T755 — MS-118
+#### F12.2 Schema holds only live data — IP-T755 — MS-118
 - **S12.2.1 Drop web-only columns** — IP-T756 — MS-118. `UserPreferences.OpenStrategyTabs` removed by a migration.
 #### F12.3 Polish and release 1.1 — IP-T757 — MS-118
 - **S12.3.1 1.1 sign-off** — IP-T758 — MS-118. A paper day whose records match Alpaca line for line; docs current.
@@ -206,7 +208,7 @@ Legacy story IDs (`IP-US-*`) in [USER_STORIES.md](USER_STORIES.md) are cited as 
 #### F13.2 Gapper short leg — IP-T762 — MS-120
 - **S13.2.1 Short leg on paper** — IP-T763 — MS-120. The fade side arms on Paper once the long exit survived the shadow.
 
-### E14. Options phase 2 — IP-T764 — MS-120
+### E14. Options trading proven — IP-T764 — MS-120
 #### F14.1 Paper options round trip — IP-T765 — MS-120
 - **S14.1.1 Fill and close a paper option** — IP-T766 — MS-120. In market hours, one contract fills and closes; the
   account ends flat (IP-US-U10).
@@ -241,6 +243,7 @@ Legacy story IDs (`IP-US-*`) in [USER_STORIES.md](USER_STORIES.md) are cited as 
 - **Quality bar:** a story is built only with a green NUnit test named in USER_STORIES ([BIBLE §8](BIBLE.md#IP-§8)).
 
 ## 6. Interfaces and dependencies
+- **Platform concerns** (docs/ECOSYSTEM.md §2.1): Credentials and settings: MindAttic.Vault. LLM calls: MindAttic.Legion (the voter panel and from-text). Scheduled jobs: MindAttic.Scheduler. Shipping: the shared run menu (MindAttic.Agency deploy-lib, MindAttic.Deploy).
 - **Uses:** Alpaca Trading and Market Data (REST + websocket), SEC EDGAR, Federal Register, news wires;
   MindAttic.Legion (LLM panel), MindAttic.Vault (keys), MindAttic.Scheduler (jobs), deploy-lib from
   MindAttic.Agency (run menu).
@@ -256,3 +259,4 @@ Legacy story IDs (`IP-US-*`) in [USER_STORIES.md](USER_STORIES.md) are cited as 
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from BIBLE, USER_STORIES, RELEASE, research and the ticket history; release sequence MS-25, MS-118, MS-120, MS-121. Options phase 2 is scheduled from BIBLE §7 although §3 says "not an options autotrader" today; S14.4.1 updates §3 when it ships. | MAT-T376 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 5 renamed (IP-T657, T658, T752, T755, T764), 0 buckets dissolved (IP-T755 "Schema cleanup" reworded to a capability), 48 requires added (0 cross-repo; each later milestone's stories now wait for the previous sign-off), 0 platform re-points | MAT-T470 |
