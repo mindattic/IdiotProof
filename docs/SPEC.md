@@ -259,4 +259,4 @@ Legacy story IDs (`IP-US-*`) in [USER_STORIES.md](USER_STORIES.md) are cited as 
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from BIBLE, USER_STORIES, RELEASE, research and the ticket history; release sequence MS-25, MS-118, MS-120, MS-121. Options phase 2 is scheduled from BIBLE §7 although §3 says "not an options autotrader" today; S14.4.1 updates §3 when it ships. | MAT-T376 |
-| 2026-11-30 | MAT-T462 source-to-sea pass: 5 renamed (IP-T657, T658, T752, T755, T764), 0 buckets dissolved (IP-T755 "Schema cleanup" reworded to a capability), 48 requires added (0 cross-repo; each later milestone's stories now wait for the previous sign-off), 0 platform re-points | MAT-T470 |
+| 2026-11-30 | MAT-T462 single-source pass: 5 renamed (IP-T657, T658, T752, T755, T764), 0 buckets dissolved (IP-T755 "Schema cleanup" reworded to a capability), 48 requires added (0 cross-repo; each later milestone's stories now wait for the previous sign-off), 0 platform re-points | MAT-T470 |
