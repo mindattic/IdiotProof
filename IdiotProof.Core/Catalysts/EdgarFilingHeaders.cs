@@ -57,13 +57,20 @@ public sealed partial class EdgarFilingHeaders(IHttpClientFactory httpFactory, E
             var body = await gate.RunAsync(async c =>
             {
                 var http = httpFactory.CreateClient("edgar");
+                // The shared "edgar" client's 15s default suits a single lookup, not the header
+                // fan-out: Parallel.ForEachAsync in GapperPullStage/GapperPullStage.Dilution runs
+                // HeaderConcurrency fetches at once, and EDGAR can be slow to answer under that load.
+                http.Timeout = TimeSpan.FromSeconds(45);
                 using var resp = await http.GetAsync(url, c);
                 if (!resp.IsSuccessStatusCode) return null;
                 return await resp.Content.ReadAsStringAsync(c);
             }, ct);
             return body is null ? null : Parse(body);
         }
-        catch (OperationCanceledException) { throw; }
+        // A client-timeout TaskCanceledException also derives from OperationCanceledException but
+        // leaves ct uncancelled: only rethrow when the caller itself asked to stop, so a single slow
+        // EDGAR response fails this one fetch instead of taking down the whole fan-out (IP-T645).
+        catch (OperationCanceledException) when (ct.IsCancellationRequested) { throw; }
         catch (Exception ex)
         {
             logger.LogDebug(ex, "EDGAR header fetch failed for {Url}", url);
