@@ -5657,7 +5657,7 @@ DESTRUCTIVE. If it returns confirmation-required, show the preview and call agai
   "properties": {
     "exe": {
       "type": "string",
-      "description": "The Hub exe the service runs (default: the published C:\\Apps\\IdiotProof\\Hub\\idiotproof-hub.exe)."
+      "description": "The Hub exe the service runs (default: the published <Release folder>\\IdiotProof\\Hub\\idiotproof-hub.exe)."
     },
     "account": {
       "type": "string",

@@ -97,7 +97,7 @@ public static class HubServiceEnvironment
 
 public sealed record HubInstallServiceArgs
 {
-    [Option("exe", Description = "The Hub exe the service runs (default: the published C:\\Apps\\IdiotProof\\Hub\\idiotproof-hub.exe).", Example = @"C:\Apps\IdiotProof\Hub\idiotproof-hub.exe")]
+    [Option("exe", Description = "The Hub exe the service runs (default: the published <Release folder>\\IdiotProof\\Hub\\idiotproof-hub.exe).", Example = @"R:\Apps\IdiotProof\Hub\idiotproof-hub.exe")]
     public string? Exe { get; init; }
 
     [Option("account", Description = "Windows account to run as (default: you, as DOMAIN\\user or .\\user). Must be the user who owns the keys (the Data Protection ring).", Example = @".\trader")]
@@ -123,7 +123,7 @@ public sealed record HubInstallServiceArgs
 public sealed class HubInstallServiceOperation : IOperation<HubInstallServiceArgs>
 {
     /// <summary>The published Hub the service runs by default.</summary>
-    public const string DefaultExe = @"C:\Apps\IdiotProof\Hub\idiotproof-hub.exe";
+    public static string DefaultExe => HubHosting.PublishedHubExe;
 
     public async Task<OperationResult> ExecuteAsync(HubInstallServiceArgs args, OperationContext ctx)
     {

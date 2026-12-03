@@ -2595,7 +2595,7 @@ Usage: idiotproof hub install-service [--exe <string>] [--account <string>] [--p
 Risk: destructive
 
 Parameters:
-      --exe <string>       The Hub exe the service runs (default: the published C:\Apps\IdiotProof\Hub\idiotproof-hub.exe).
+      --exe <string>       The Hub exe the service runs (default: the published <Release folder>\IdiotProof\Hub\idiotproof-hub.exe).
       --account <string>   Windows account to run as (default: you, as DOMAIN\user or .\user). Must be the user who owns the keys (the Data Protection ring).
       --password <string>  That account's Windows password (required unless --dry-run; never logged).
       --monitor            Host the trading Monitor in the service (it places real orders unattended). Off by default. (default: false)

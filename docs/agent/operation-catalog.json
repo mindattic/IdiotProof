@@ -16081,10 +16081,10 @@
           "value_kind": "string",
           "format": "text",
           "required": false,
-          "description": "The Hub exe the service runs (default: the published C:\\Apps\\IdiotProof\\Hub\\idiotproof-hub.exe).",
+          "description": "The Hub exe the service runs (default: the published <Release folder>\\IdiotProof\\Hub\\idiotproof-hub.exe).",
           "default": null,
           "enum_values": null,
-          "example": "C:\\Apps\\IdiotProof\\Hub\\idiotproof-hub.exe",
+          "example": "R:\\Apps\\IdiotProof\\Hub\\idiotproof-hub.exe",
           "example_source": "declared"
         },
         {
@@ -16185,7 +16185,7 @@
         "properties": {
           "exe": {
             "type": "string",
-            "description": "The Hub exe the service runs (default: the published C:\\Apps\\IdiotProof\\Hub\\idiotproof-hub.exe)."
+            "description": "The Hub exe the service runs (default: the published <Release folder>\\IdiotProof\\Hub\\idiotproof-hub.exe)."
           },
           "account": {
             "type": "string",

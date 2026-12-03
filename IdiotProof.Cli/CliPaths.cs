@@ -14,13 +14,13 @@ public sealed record CliPaths
     /// <summary><c>%LOCALAPPDATA%\MindAttic\IdiotProof\Logs</c> — where <c>hub start</c> writes the Hub's console log.</summary>
     public required string LogsDirectory { get; init; }
 
-    /// <summary>The published Hub (<c>C:\Apps\IdiotProof\Hub\idiotproof-hub.exe</c>), preferred by <c>hub start</c> when present.</summary>
+    /// <summary>The published Hub (<c>&lt;Release folder&gt;\IdiotProof\Hub\idiotproof-hub.exe</c>), preferred by <c>hub start</c> when present.</summary>
     public required string PublishedHubExe { get; init; }
 
     public static CliPaths Default { get; } = Create(
         Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        @"C:\Apps\IdiotProof");
+        IdiotProof.Operations.Hosting.HubHosting.DeployFolder);
 
     /// <summary>Paths under the given roaming/local app-data roots and deploy folder.</summary>
     public static CliPaths Create(string roamingRoot, string localRoot, string deployRoot) => new()

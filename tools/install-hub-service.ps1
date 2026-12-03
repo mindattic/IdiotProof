@@ -27,7 +27,7 @@
     trading at boot. Run it yourself.
 
 .PARAMETER Exe
-    The Hub exe (default C:\Apps\IdiotProof\Hub\idiotproof-hub.exe, published by run.ps1).
+    The Hub exe (default <Release folder>\IdiotProof\Hub\idiotproof-hub.exe, published by run.ps1 -Redeploy).
 
 .PARAMETER Monitor
     Host the trading Monitor in the service (IDIOTPROOF_HUB_MONITOR=1). Off by default.
@@ -47,7 +47,7 @@
     powershell -ExecutionPolicy Bypass -File tools\install-hub-service.ps1 -Uninstall
 #>
 param(
-    [string]$Exe = 'C:\Apps\IdiotProof\Hub\idiotproof-hub.exe',
+    [string]$Exe = (Join-Path (& "$PSScriptRoot\deploy-folder.ps1") 'Hub\idiotproof-hub.exe'),
     [switch]$Monitor,
     [ValidateSet('delayed-auto', 'auto', 'demand')]
     [string]$StartType = 'delayed-auto',
@@ -91,7 +91,7 @@ if ($Uninstall) {
 }
 
 # ── Install ──────────────────────────────────────────────────────────────────
-if (-not (Test-Path $Exe)) { throw "$Exe does not exist - publish first (run.ps1 or tools\publish-all.ps1)." }
+if (-not (Test-Path $Exe)) { throw "$Exe does not exist - publish first (run.ps1 -Redeploy)." }
 if (Get-Service $serviceName -ErrorAction SilentlyContinue) {
     throw "$serviceName is already installed. Remove it first: tools\install-hub-service.ps1 -Uninstall"
 }
@@ -132,7 +132,7 @@ Invoke-Checked 'sc.exe' @('failure', $serviceName, 'reset=', '86400', 'actions='
 # The service's environment (REG_MULTI_SZ under the service key).
 $windowLog = Join-Path $env:LOCALAPPDATA 'MindAttic\IdiotProof\Logs\hub-service.log'
 $environment = @("IDIOTPROOF_HUB_MONITOR=$(if ($Monitor) { '1' } else { '0' })", "IDIOTPROOF_HUB_LOG=$windowLog")
-# The gapper study folder (IP-T515): the Hub runs the study from C:\Apps, outside the repo.
+# The gapper study folder (IP-T515): the Hub runs the study from the Release folder, outside the repo.
 $studyDir = [Environment]::GetEnvironmentVariable('GAPPER_STUDY_DIR', 'User')
 if (-not $studyDir) { $studyDir = Join-Path (Split-Path $PSScriptRoot) 'docs\research\gapper-study-2026-11' }
 if (Test-Path (Join-Path $studyDir 'params.json')) { $environment += "GAPPER_STUDY_DIR=$studyDir" }

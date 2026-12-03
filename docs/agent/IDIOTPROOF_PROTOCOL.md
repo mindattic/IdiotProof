@@ -42,7 +42,7 @@ idiotproof agent bootstrap --json     # the same, machine-readable
 ## 2. The rules
 
 1. **Everything goes through the Hub.** Never call Alpaca, the database or Vault yourself, and
-   never edit `C:\Apps\IdiotProof` or the SQL tables to "make something happen". If an
+   never edit the deployed `<Release folder>\IdiotProof` (`R:\Apps\IdiotProof`) or the SQL tables to "make something happen". If an
    operation does not exist, say so and offer to file a ticket.
 2. **Exit codes mean something.** `0` ok · `1` failed (or Hub not running) · `2` usage error
    (fix the command, use `--help`) · `3` blocked by a safety gate · `4` confirmation required.

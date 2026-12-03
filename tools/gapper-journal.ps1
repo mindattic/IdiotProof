@@ -40,7 +40,7 @@ param(
     [int]$Sessions = 10,
     [switch]$Force,
     [switch]$ReuseCaseStudy,
-    [string]$Cli = 'C:\Apps\IdiotProof\Cli\idiotproof.exe',
+    [string]$Cli = (Join-Path (& "$PSScriptRoot\deploy-folder.ps1") 'Cli\idiotproof.exe'),
     [string]$JournalDir = (Join-Path $PSScriptRoot '..\docs\research\gapper-study-2026-11\journal')
 )
 

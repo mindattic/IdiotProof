@@ -36,7 +36,7 @@
     Read-only: fetches and prints what would change, writes nothing, triggers nothing.
 #>
 param(
-    [string]$Cli = 'C:\Apps\IdiotProof\Cli\idiotproof.exe',
+    [string]$Cli = (Join-Path (& "$PSScriptRoot\deploy-folder.ps1") 'Cli\idiotproof.exe'),
     [int]$Top = 20,
     [switch]$DryRun
 )

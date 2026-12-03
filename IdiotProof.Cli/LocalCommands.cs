@@ -44,7 +44,7 @@ public static class LocalCommands
         Entry("hub start", "Start the Hub in the background and wait (up to 60 s) until it answers.",
             $"{Program} hub start",
             """
-            Runs the published C:\Apps\IdiotProof\Hub\idiotproof-hub.exe when present, else
+            Runs the published <Release folder>\IdiotProof\Hub\idiotproof-hub.exe when present, else
             `dotnet run --project <repo>\IdiotProof.Hub`. Its console output goes to a hub-*.log file
             (see `hub logs`). It inherits this shell's environment: IDIOTPROOF_HUB_MONITOR=0 keeps the
             trading loop off; without it the Hub hosts the Monitor, which places real orders.

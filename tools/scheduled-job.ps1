@@ -17,7 +17,7 @@
 param(
     [Parameter(Mandatory)] [string]$Job,
     [Parameter(Mandatory)] [string]$Run,
-    [string]$Cli = 'C:\Apps\IdiotProof\Cli\idiotproof.exe'
+    [string]$Cli = (Join-Path (& "$PSScriptRoot\deploy-folder.ps1") 'Cli\idiotproof.exe')
 )
 
 $logDir = Join-Path $env:LOCALAPPDATA 'MindAttic\IdiotProof\Logs'

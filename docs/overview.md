@@ -695,7 +695,7 @@ Nine specs in `cypress/e2e/` cover a smoke test, strategy authoring and the save
 
 ## Root scripts
 
-- `run.ps1`: publishes the Monitor (`C:\Apps\IdiotProof\Monitor\`) and the web app (`C:\Apps\IdiotProof\Blazor\`, with a `run.bat` that serves on `http://localhost:5100`), and writes `C:\Apps\IdiotProof\run.bat`, which the desktop shortcut points at. Each component is republished only when its source (its project plus every referenced project) is newer than its deployed exe, so an unchanged run is a sub-second no-op. `-LauncherOnly` only rewrites the launcher. `-Force` does a clean bin/obj rebuild; `-Launch` starts both afterwards. `run.bat` opens a menu: 1) Deploy & Run runs `run.ps1 -Force` (falling back to the existing build if the redeploy fails or the repo is missing), 2) Run skips the redeploy; either way it then starts the Monitor and the web app and opens the browser.
+- `run.ps1`: the MindAttic run menu (MAT-T550, IP-T786; `run.bat` opens it). 1) Redeploy builds Release through `tools\publish-release.ps1` and deploys it to `<Release folder>\IdiotProof` (`R:\Apps\IdiotProof` here): `Hub\idiotproof-hub.exe`, `Cli\idiotproof.exe` (put on the user PATH) and `Mcp\idiotproof-mcp.exe`. A running deployed Hub is asked to stop gracefully first (`idiotproof hub stop`). 3) Run Release starts the deployed Hub through the deployed CLI's `hub start`; `13` is Deploy & Run. The scheduler jobs (`tools\scheduled-job.ps1`, `tools\retire-gappers.ps1`) and `idiotproof.cmd` find the deployed CLI through `tools\deploy-folder.ps1`.
 - `zzz_Export.bat`, `zzz_Backup.bat`: local convenience wrappers.
 - `tools/azure-provision.md` documents one-time infrastructure steps; `tools/seed-*.sql` seed example strategies.
 - `tools/codex.ps1`: the documentation-canon tool (see [Documentation](#documentation)).
@@ -753,7 +753,7 @@ IdiotProof/
 ├── IdiotProof.ResearchScanner/               ← One-shot research sweep console
 ├── IdiotProof.*.Tests/                       ← NUnit projects (Engine, Indicators, Strategies, Brokers, Core, Operations, Cli, Mcp, Blazor, Monitor, UI)
 ├── docs/                                     ← Codex canon (BIBLE.md, AMENDMENTS.md, USER_STORIES.md), generated references, agent/, images/
-├── run.ps1                                   ← Publish to C:\Apps\IdiotProof\ (writes run.bat)
+├── run.ps1                                   ← The run menu: Redeploy to <Release folder>\IdiotProof\
 ├── idiotproof.cmd, idiotproof                ← CLI launchers
 ├── .mcp.json                                 ← Registers the idiotproof MCP server
 ├── tools/                                    ← codex.ps1, azure-provision.md, seed-*.sql
