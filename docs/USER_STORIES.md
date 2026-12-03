@@ -1212,6 +1212,6 @@ updated: 2026-10-03
 | IP-T780 | 2026-11-30 | feature | open | As a trader, each generated strategy's stop, trailing, giveback and size come from the ticker's observed price tier, gap, volume and ATR (IP-US-S3) | — |
 | IP-T781 | 2026-11-30 | feature | open | The finished product: fit and finish, docs complete, owner sign-off | — |
 | IP-T782 | 2026-11-30 | feature | open | As the owner, I sign off IdiotProof 2.0, the finished product, with SPEC fully built and every doc current | — |
-| IP-T783 | 2026-12-03 | chore | open | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | — |
+| IP-T783 | 2026-12-03 | chore | closed | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | 964eddb1 |
 | IP-T784 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
-| IP-T785 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| IP-T785 | 2026-12-03 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
