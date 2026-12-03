@@ -1074,7 +1074,7 @@ updated: 2026-10-03
 | IP-T642 | 2026-11-22 | fix | closed | Detect unrecorded splits in GapperStudySplits from daily bars (price ratio near integer ratio, volume step, level holds) e.g. DVLT, BINI, EMPD, FFAI | 5b8785b02f3964d13a8e41cf0c15343f64c3ce36 |
 | IP-T643 | 2026-11-22 | fix | closed | Detect splits from Alpaca corporate actions under former symbols and add the missing split rows | 769eebf5 |
 | IP-T644 | 2026-11-22 | fix | closed | Report which earlier runs used the splits table and how returns change once split days are repaired | 5ec42e42 |
-| IP-T645 | 2026-11-22 | fix | open | Hub error in OperationDispatcher during research gappers pull: TaskCanceledException from an HttpClient with a 15 s Timeout; find the client, give long pulls a fitting timeout or retry, and stop it surfacing as a Hub error | — |
+| IP-T645 | 2026-11-22 | fix | closed | Hub error in OperationDispatcher during research gappers pull: TaskCanceledException from an HttpClient with a 15 s Timeout; find the client, give long pulls a fitting timeout or retry, and stop it surfacing as a Hub error | 16c4f1ef |
 | IP-T646 | 2026-11-22 | chore | closed | 2026-11-22 morning | — |
 | IP-T647 | 2026-11-22 | interview | wont-do | Owner decision: price FMP, Polygon (Massive) and Finviz Elite for float/short-interest data and pick the paid vendor IP-T603's connectors use; the Orchestrator reminder nags until this closes | portfolio reset: paid fundamentals vendor out of scope for the Gapper paper arming milestone; IP-T603 connectors stay off |
 | IP-T648 | 2026-11-24 | fix | wont-do | Hunt the whole repo for real bugs with no time limit and fix every confirmed one | portfolio reset: open-ended audit; file real bugs one at a time |
@@ -1093,10 +1093,10 @@ updated: 2026-10-03
 | IP-T661 | 2026-11-27 | feature | open | Live formation snapshots compared to backtest features over 20 trading days, with a report and a written go/no-go | — |
 | IP-T662 | 2026-11-27 | feature | open | Code defaults and docs name local SQL Server / LocalDB, never the deleted Azure SQL server | — |
 | IP-T663 | 2026-11-27 | feature | open | Hub, Cli and Mcp publish to R:\MindAttic\Apps\IdiotProof via deploy-lib and the shared run menu; the old C:\Apps deploy is removed | — |
-| IP-T664 | 2026-11-27 | feature | open | Known Hub errors fixed so the 24/7 Hub runs a trading day without error tickets | — |
+| IP-T664 | 2026-11-27 | feature | closed | Known Hub errors fixed so the 24/7 Hub runs a trading day without error tickets | children done |
 | IP-T665 | 2026-11-27 | feature | open | The gapper history missed since the 2026-10-31 5-year pull is backfilled | — |
 | IP-T666 | 2026-11-27 | feature | open | One bounded report on what precedes gapper days, per docs/RESEARCH_PLAYBOOK.md | — |
-| IP-T667 | 2026-11-27 | fix | open | Replace the deleted Azure SQL defaults in IdiotProof.Core/Hosting/CloudDatabases.cs (sql-mindattic-f65744) with local defaults matching the machine env (IdiotProof and IdiotProof_Research_GAP on (localdb)\MSSQLLocalDB, IdiotProof_History on localhost), keep env/config precedence, update the dotnet ef design-time factory and HubEndpoints sample text; build Core, Hub, Operations | — |
+| IP-T667 | 2026-11-27 | fix | closed | Replace the deleted Azure SQL defaults in IdiotProof.Core/Hosting/CloudDatabases.cs (sql-mindattic-f65744) with local defaults matching the machine env (IdiotProof and IdiotProof_Research_GAP on (localdb)\MSSQLLocalDB, IdiotProof_History on localhost), keep env/config precedence, update the dotnet ef design-time factory and HubEndpoints sample text; build Core, Hub, Operations | 970d768c |
 | IP-T668 | 2026-11-27 | docs | open | README, BIBLE (Hub row, History DB, Data Protection) and tools/azure-provision.md stop describing Azure SQL / az login as the default: describe local SQL Server / LocalDB, retire azure-provision.md, regenerate the generated CLI/MCP docs if option help changes | — |
 | IP-T669 | 2026-11-27 | docs | open | After 20 trading days of paper arming, run the IP-T636 comparison report and write the go/no-go verdict on offering Live BrokerMode for formation gappers to docs/research/, linked from BIBLE section 7 | — |
 | IP-T670 | 2026-11-27 | feature | wont-do | MS-25 check #2 (exists) fails: Hub deployed to R:\MindAttic\Apps\IdiotProof\Release\Hub by run.ps1 -Redeploy | portfolio reset: covered by the milestone's own tasks; the check passes when they are done (steward does not re-propose a declined check ticket) |
@@ -1212,3 +1212,6 @@ updated: 2026-10-03
 | IP-T780 | 2026-11-30 | feature | open | As a trader, each generated strategy's stop, trailing, giveback and size come from the ticker's observed price tier, gap, volume and ATR (IP-US-S3) | — |
 | IP-T781 | 2026-11-30 | feature | open | The finished product: fit and finish, docs complete, owner sign-off | — |
 | IP-T782 | 2026-11-30 | feature | open | As the owner, I sign off IdiotProof 2.0, the finished product, with SPEC fully built and every doc current | — |
+| IP-T783 | 2026-12-03 | chore | open | Commit the regenerated docs/USER_STORIES.md before the workspace reset (MAT-T541) | — |
+| IP-T784 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
+| IP-T785 | 2026-12-03 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
