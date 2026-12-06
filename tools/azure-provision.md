@@ -1,3 +1,5 @@
+> **RETIRED (IP-T668): do not follow this checklist.** IdiotProof's databases are on mindattic-01, with the server and credentials in MindAttic.Vault's Databases entries (M.ORCH-T3203, IP-T790/IP-T791). Nothing here provisions Azure SQL any more. The file stays only until the owner approves deleting it (candidate listed in the IP-T668 ticket note).
+
 # Azure provisioning checklist — IdiotProof
 
 **Nothing in this file has been run.** It's a step-by-step reference for when you're ready to
