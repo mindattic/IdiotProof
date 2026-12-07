@@ -84,7 +84,7 @@ public class GapperFormationOperationsTests
         Assert.That(enabled.IsOk, Is.True, enabled.Message);
         Assert.That(await kit.Settings.GetAsync(FormationSettings.EnabledKey), Is.EqualTo("true"));
         Assert.That(await kit.Settings.GetAsync(FormationSettings.OwnerKey), Is.EqualTo(kit.Owner.ToString()));
-        Assert.That(enabled.Human, Does.Contain("never arms"));
+        Assert.That(enabled.Human, Does.Contain("Paper shadow Gappers"));
 
         var on = await new GapperFormationStatusOperation().ExecuteAsync(new NoArgs(), kit.Context());
         Assert.That(on.Human, Does.Match(@"Enabled:\s+yes").And.Contain(kit.Owner.ToString()));

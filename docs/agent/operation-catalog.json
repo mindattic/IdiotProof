@@ -14402,7 +14402,7 @@
       "noun": "gapper",
       "verb": "formation disable",
       "tool_name": "gapper_formation_disable",
-      "summary": "Turn the formation recorder off (settings only; nothing to disarm \u2014 it never arms).",
+      "summary": "Turn the formation recorder off (settings only; Paper shadow Gappers it already armed stay until the daily retire job).",
       "description": null,
       "risk": "write",
       "usage": "idiotproof gapper formation disable",
@@ -14416,7 +14416,7 @@
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
-        "description": "Turn the formation recorder off (settings only; nothing to disarm \u2014 it never arms).",
+        "description": "Turn the formation recorder off (settings only; Paper shadow Gappers it already armed stay until the daily retire job).",
         "properties": {},
         "additionalProperties": false
       }
@@ -14426,7 +14426,7 @@
       "noun": "gapper",
       "verb": "formation enable",
       "tool_name": "gapper_formation_enable",
-      "summary": "Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); never arms.",
+      "summary": "Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); arms Paper shadow Gappers only when formation.arming.enabled is on.",
       "description": null,
       "risk": "write",
       "usage": "idiotproof gapper formation enable",
@@ -14440,7 +14440,7 @@
       "input_schema": {
         "$schema": "https://json-schema.org/draft/2020-12/schema",
         "type": "object",
-        "description": "Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); never arms.",
+        "description": "Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); arms Paper shadow Gappers only when formation.arming.enabled is on.",
         "properties": {},
         "additionalProperties": false
       }
@@ -16081,7 +16081,7 @@
           "value_kind": "string",
           "format": "text",
           "required": false,
-          "description": "The Hub exe the service runs (default: the published <Release folder>\\IdiotProof\\Hub\\idiotproof-hub.exe).",
+          "description": "The Hub exe the service runs (default: the published \u003CRelease folder\u003E\\IdiotProof\\Hub\\idiotproof-hub.exe).",
           "default": null,
           "enum_values": null,
           "example": "R:\\Apps\\IdiotProof\\Hub\\idiotproof-hub.exe",
@@ -16185,7 +16185,7 @@
         "properties": {
           "exe": {
             "type": "string",
-            "description": "The Hub exe the service runs (default: the published <Release folder>\\IdiotProof\\Hub\\idiotproof-hub.exe)."
+            "description": "The Hub exe the service runs (default: the published \u003CRelease folder\u003E\\IdiotProof\\Hub\\idiotproof-hub.exe)."
           },
           "account": {
             "type": "string",

@@ -108,7 +108,7 @@ public sealed class GapperFormationStatusOperation : IOperation<NoArgs>
             .Add("Halted now", state is null ? null : state.HaltedSymbols.Count == 0 ? "none" : string.Join(", ", state.HaltedSymbols))
             .Add("TOD profile", config.TodProfilePath is null ? $"none ({FormationSettings.TodProfilePathKey}); VolRatioTod stays null" : $"{config.TodProfilePath} ({(state?.ProfileLoaded == true ? "loaded" : "not loaded")}){(config.TodDecileEdgesDollars.Count > 0 ? $"; {config.TodDecileEdgesDollars.Count} ADV20 dollar decile edge(s)" : config.TodDecileEdges.Count == 0 ? $"; no decile edges ({FormationSettings.TodDecileEdgesDollarsKey})" : $"; {config.TodDecileEdges.Count} ADV20 share decile edge(s)")}")
             .Add("Detector", ctx.Services.GetService<FormationDetectorScorer>()?.Describe() ?? "not registered")
-            .Add("Trigger", $"{rule.Describe()}; arming {(config.ArmingEnabled ? "enabled but not wired in this build" : $"disabled ({FormationSettings.ArmingEnabledKey})")}")
+            .Add("Trigger", $"{rule.Describe()}; arming {(config.ArmingEnabled ? (config.IsPaper ? "enabled: arms a one-share Paper shadow Gapper" : $"enabled but blocked ({FormationSettings.BrokerModeKey} is not paper)") : $"disabled ({FormationSettings.ArmingEnabledKey})")}")
             .Add("Rows", state is null ? null : $"{state.RowsToday} today, {state.RowsTotal} since start, {state.TriggeredToday} trigger pass(es) today; last tick {Fmt.Et(state.LastTickUtc, "never")}")
             .Add("Sink", sink is null ? "none" : sink is InMemoryGapperSnapshotSink mem ? $"in-memory ring ({mem.Count} row(s) held, {mem.TotalWritten} written); SQL sink pending" : sink.GetType().Name)
             .Add("Retention", $"{config.RetentionDays} day(s); last prune {(state?.LastPruneDayEt is { } p ? p.ToString("yyyy-MM-dd") : "never")}")
@@ -131,7 +131,7 @@ public sealed class GapperFormationStatusOperation : IOperation<NoArgs>
     }
 }
 
-[Operation("gapper formation enable", Summary = "Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); never arms.", Risk = OperationRisk.Write)]
+[Operation("gapper formation enable", Summary = "Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); arms Paper shadow Gappers only when formation.arming.enabled is on.", Risk = OperationRisk.Write)]
 [Example("idiotproof gapper formation enable")]
 public sealed class GapperFormationEnableOperation : IOperation<NoArgs>
 {
@@ -151,11 +151,11 @@ public sealed class GapperFormationEnableOperation : IOperation<NoArgs>
 
         var note = ownerSet == owner ? "" : $" Owner stays {ownerSet} (already set).";
         return OperationResult.Ok(new { Enabled = true, OwnerUserId = ownerSet },
-            $"Formation recorder enabled for {ownerSet}.{note} It runs with the Monitor leader 03:55-09:45 ET on trading days, writes research rows only, and never arms (trigger thresholds are null until the study sets them). `gapper formation status` shows it.");
+            $"Formation recorder enabled for {ownerSet}.{note} It runs with the Monitor leader 03:55-09:45 ET on trading days, writes research rows, and arms one-share Paper shadow Gappers on the H12 trigger only when {FormationSettings.ArmingEnabledKey} is true. `gapper formation status` shows it.");
     }
 }
 
-[Operation("gapper formation disable", Summary = "Turn the formation recorder off (settings only; nothing to disarm — it never arms).", Risk = OperationRisk.Write)]
+[Operation("gapper formation disable", Summary = "Turn the formation recorder off (settings only; Paper shadow Gappers it already armed stay until the daily retire job).", Risk = OperationRisk.Write)]
 [Example("idiotproof gapper formation disable")]
 public sealed class GapperFormationDisableOperation : IOperation<NoArgs>
 {

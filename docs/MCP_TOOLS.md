@@ -4973,7 +4973,7 @@ Read-only. Times are US Eastern.
 
 ## `gapper_formation_disable`
 
-Turn the formation recorder off (settings only; nothing to disarm — it never arms).
+Turn the formation recorder off (settings only; Paper shadow Gappers it already armed stay until the daily retire job).
 
 CLI equivalent: idiotproof gapper formation disable
 Examples:
@@ -4985,7 +4985,7 @@ Changes saved state. Times are US Eastern.
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
-  "description": "Turn the formation recorder off (settings only; nothing to disarm \u2014 it never arms).",
+  "description": "Turn the formation recorder off (settings only; Paper shadow Gappers it already armed stay until the daily retire job).",
   "properties": {},
   "additionalProperties": false
 }
@@ -4993,7 +4993,7 @@ Changes saved state. Times are US Eastern.
 
 ## `gapper_formation_enable`
 
-Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); never arms.
+Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); arms Paper shadow Gappers only when formation.arming.enabled is on.
 
 CLI equivalent: idiotproof gapper formation enable
 Examples:
@@ -5005,7 +5005,7 @@ Changes saved state. Times are US Eastern.
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "type": "object",
-  "description": "Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); never arms.",
+  "description": "Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); arms Paper shadow Gappers only when formation.arming.enabled is on.",
   "properties": {},
   "additionalProperties": false
 }
@@ -5657,7 +5657,7 @@ DESTRUCTIVE. If it returns confirmation-required, show the preview and call agai
   "properties": {
     "exe": {
       "type": "string",
-      "description": "The Hub exe the service runs (default: the published <Release folder>\\IdiotProof\\Hub\\idiotproof-hub.exe)."
+      "description": "The Hub exe the service runs (default: the published \u003CRelease folder\u003E\\IdiotProof\\Hub\\idiotproof-hub.exe)."
     },
     "account": {
       "type": "string",

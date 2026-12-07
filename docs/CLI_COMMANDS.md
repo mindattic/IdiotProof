@@ -108,8 +108,8 @@
 | [`gapper fade-pilot status`](#gapper-fade-pilot-status) | Read | Whether the no-order fade-short borrow pilot is enabled, its owner, broker mode, whether this Hub leads, its schedule and the rows recorded so far. |
 | [`gapper fade-pilot summary`](#gapper-fade-pilot-summary) | Read | Of the fade-short signals the pilot saw: the share that were shortable, easy-to-borrow and locate-available at 09:46 ET, the +100% tier, and the quoted locate-fee distribution. |
 | [`gapper formation`](#gapper-formation) | Read | Recent live gapper-formation snapshot rows: time ET, gap, volume ratio, 1/3/5-minute velocity, acceleration, distance to the premarket high, catalyst score/age, halted and whether the trigger rule passed. |
-| [`gapper formation disable`](#gapper-formation-disable) | Write | Turn the formation recorder off (settings only; nothing to disarm — it never arms). |
-| [`gapper formation enable`](#gapper-formation-enable) | Write | Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); never arms. |
+| [`gapper formation disable`](#gapper-formation-disable) | Write | Turn the formation recorder off (settings only; Paper shadow Gappers it already armed stay until the daily retire job). |
+| [`gapper formation enable`](#gapper-formation-enable) | Write | Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); arms Paper shadow Gappers only when formation.arming.enabled is on. |
 | [`gapper formation move-starts`](#gapper-formation-move-starts) | Read | The move-start watch's alerts (IP-T628): every live amendment 09 move start (m0) with its close over the prior close, volume multiple, fresh-catalyst flag and detection lag, labeled afterwards with amendment 09's y (+20% over the prior close after m0, before 16:00 ET), and the forward hit rate split by fresh catalyst. Watch only. Read-only. |
 | [`gapper formation shadow`](#gapper-formation-shadow) | Read | The formation alert's 20-session paper shadow (IP-T447, gapper study amendment 06): live 08:00 rows scored by the study's H11p detector, labeled with the study's reach label (+20% over the prior close by 09:45), the detector's AUC against the catalyst-latency benchmark with a day-clustered 95% interval, top-10 hit rate against the base rate, and inputs missing live far more often than in training. Read-only. |
 | [`gapper formation status`](#gapper-formation-status) | Read | Whether the formation recorder is enabled, who owns it, whether this Hub leads, today's universe size, the stream, rows written, halted symbols, the trigger rule and the sink in use. |
@@ -2267,7 +2267,7 @@ Examples:
 ### gapper formation disable
 
 ```text
-Turn the formation recorder off (settings only; nothing to disarm — it never arms).
+Turn the formation recorder off (settings only; Paper shadow Gappers it already armed stay until the daily retire job).
 
 Usage: idiotproof gapper formation disable
 Risk: write
@@ -2279,7 +2279,7 @@ Examples:
 ### gapper formation enable
 
 ```text
-Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); never arms.
+Turn the formation recorder on for you (paper-only research rows, 03:55-09:45 ET weekdays, with the Monitor leader); arms Paper shadow Gappers only when formation.arming.enabled is on.
 
 Usage: idiotproof gapper formation enable
 Risk: write
