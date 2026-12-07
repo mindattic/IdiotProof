@@ -149,7 +149,8 @@ Legacy story IDs (`IP-US-*`) in [USER_STORIES.md](USER_STORIES.md) are cited as 
 ### E8. Formation arming on paper — IP-T656 — MS-25
 #### F8.1 Formation trigger arming — IP-T659 — MS-25
 - **S8.1.1 Arm from the study's rule** — IP-T634 — MS-25. As a trader, `formation-trigger.json` carries the
-  thresholds of the surviving H11 detector and the paper-only arming gate is lifted, so formation gappers arm on
+  owner-chosen shadow rule (H12's train-selected config, minVolRatioTod 10 and minVelocity3m 0.5, refuted but the
+  one rule with a backtest to compare; owner decision 2026-12-07) and the paper-only arming gate is lifted, so formation gappers arm on
   Paper by themselves. Acceptance: given a snapshot that clears the rule on a paper route, when the recorder sees it,
   then a Gapper strategy arms on Paper and an audit row records why.
 #### F8.2 Catalyst classification — IP-T660 — MS-25

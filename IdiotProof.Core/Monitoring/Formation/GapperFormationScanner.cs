@@ -5,6 +5,7 @@ using IdiotProof.Core.Data;
 using IdiotProof.Core.Services;
 using IdiotProof.Evidence.Gappers;
 using IdiotProof.Models;
+using IdiotProof.Scripting;
 using Microsoft.Extensions.Logging;
 
 namespace IdiotProof.Core.Monitoring.Formation;
@@ -17,8 +18,10 @@ public sealed record FormationTickSummary(int Symbols, int Computed, int RowsWri
 /// computed with <see cref="GapperFormationFeatures.Compute"/> from the bars, daily history,
 /// catalysts and halt state as of that instant, and written through the sink. A schedule time
 /// missed while the worker was down is computed late but as of its own instant, so the row is
-/// still point-in-time. Passing the trigger rule writes <c>TriggerPassed</c> and a
-/// <c>formation-blocked</c> audit row; nothing here arms.
+/// still point-in-time. Passing the trigger rule writes <c>TriggerPassed</c>; the first pass of a symbol-day arms the
+/// one-share Paper shadow Gapper (<see cref="FormationShadowStrategy"/>, IP-T634) and writes a
+/// <c>formation-armed</c> audit row when <c>formation.arming.enabled</c> is on and the route is paper, and otherwise
+/// writes a <c>formation-blocked</c> row saying why. It never arms Live.
 /// </summary>
 public sealed class GapperFormationScanner(
     IFormationBarSource bars,
@@ -31,9 +34,13 @@ public sealed class GapperFormationScanner(
     TimeProvider time,
     ILogger<GapperFormationScanner> log,
     FormationDetectorScorer? detector = null,
-    FormationReferenceSource? reference = null)
+    FormationReferenceSource? reference = null,
+    StrategyRepository? strategies = null)
 {
     public const string BlockedAudit = "formation-blocked";
+
+    /// <summary>The formation trigger armed a one-share Paper shadow Gapper (IP-T634).</summary>
+    public const string ArmedAudit = "formation-armed";
 
     /// <summary>The 08:00 watch-only alert from the study's validated detector (IP-T447); never an order.</summary>
     public const string AlertAudit = "formation-alert";
@@ -108,12 +115,13 @@ public sealed class GapperFormationScanner(
                     if (p.Reason == FormationSnapshotRow.GatedReason && !Qualifies(snap, adv20, cfg)) continue;
 
                     var passed = trigger.Passes(snap);
+                    Guid? armedId = null;
                     if (passed)
                     {
                         triggered++;
-                        await BlockedAsync(symbol, snap, p.Label, minuteBars, daily, adv20, cfg, owner, ct);
+                        armedId = await TriggeredAsync(symbol, snap, p.Label, minuteBars, daily, adv20, cfg, owner, ct);
                     }
-                    rows.Add(FormationSnapshotRow.FromSnapshot(snap, p.Label, p.Reason, passed, Now));
+                    rows.Add(FormationSnapshotRow.FromSnapshot(snap, p.Label, p.Reason, passed, Now, armedId));
                 }
             }
             catch (OperationCanceledException) { throw; }
@@ -236,10 +244,78 @@ public sealed class GapperFormationScanner(
         return symbols.Select(s => s.Trim().ToUpperInvariant()).Distinct();
     }
 
-    private async Task BlockedAsync(string symbol, GapperFormationSnapshot snap, string label, IReadOnlyList<Candle> minuteBars,
+    /// <summary>
+    /// The first trigger pass of a symbol-day: arm the Paper shadow Gapper when every gate allows it, else audit why
+    /// not. Returns the armed strategy id, or null.
+    /// </summary>
+    private async Task<Guid?> TriggeredAsync(string symbol, GapperFormationSnapshot snap, string label, IReadOnlyList<Candle> minuteBars,
         IReadOnlyList<Candle> daily, double? adv20, FormationConfig cfg, Guid? owner, CancellationToken ct)
     {
-        if (!state.TryMarkTriggered(symbol)) return;
+        if (!state.TryMarkTriggered(symbol)) return null;
+        var price = minuteBars.Count > 0 ? (double)minuteBars[^1].Close : 0;
+
+        string? why = !cfg.ArmingEnabled ? $"{FormationSettings.ArmingEnabledKey} is false"
+            : !cfg.IsPaper ? $"{FormationSettings.BrokerModeKey} is not paper"
+            : owner is null ? $"{FormationSettings.OwnerKey} is not set"
+            : strategies is null ? "no strategy repository in this host"
+            : null;
+        if (why is null)
+        {
+            var (armedId, refusal) = await ArmAsync(symbol, owner!.Value, ct);
+            if (armedId is { } id)
+            {
+                var message = $"{symbol} passed the formation trigger at {label} ET ({trigger.Describe()}): gap {Fmt(snap.GapPct)}%, volRatio {Fmt(snap.VolRatioTod ?? snap.OwnProfileRatio)}x, v3 {Fmt(snap.Velocity3m)}%/min — ARMED Paper shadow Gapper {id} ({FormationShadowStrategy.RuleLabel}, {FormationShadowStrategy.Shares} share). Paper shadow for IP-T661; H12 is refuted, not promoted.";
+                var data = JsonSerializer.Serialize(new { symbol, label, strategyId = id, rule = FormationShadowStrategy.RuleLabel, brokerMode = "Paper", shares = FormationShadowStrategy.Shares, snap.GapPct, snap.VolRatioTod, snap.OwnProfileRatio, snap.Velocity3m, snap.Acceleration, snap.DistToPmHighPct, snap.CatalystScore, price });
+                await audit.LogAsync(ArmedAudit, message, userId: owner, dataJson: data, ct: ct);
+                log.LogInformation("Formation: {Message}", message);
+                return id;
+            }
+            why = refusal;
+        }
+        await BlockedAsync(symbol, snap, label, minuteBars, daily, adv20, why!, owner, ct);
+        return null;
+    }
+
+    /// <summary>Creates the one-share Paper shadow Gapper and activates it under the one-per-symbol and gapper-cap rules.</summary>
+    private async Task<(Guid? Id, string? Refusal)> ArmAsync(string symbol, Guid owner, CancellationToken ct)
+    {
+        try
+        {
+            if (await strategies!.CountActiveForSymbolAsync(owner, symbol, ct) > 0)
+                return (null, $"{symbol} already has an active strategy");
+            var builder = FormationShadowStrategy.Compose(symbol);
+            var created = await strategies.CreateAsync(owner,
+                title: FormationShadowStrategy.Title(symbol),
+                symbol: symbol,
+                scriptText: builder.ToScript(),
+                description: $"Formation shadow (IP-T634/IP-T661): {FormationShadowStrategy.RuleLabel}, {FormationShadowStrategy.Shares} share, Paper. Refuted in the study; armed to compare live with the backtest.",
+                scriptJson: StrategyJson.Serialize(builder.Build()),
+                author: FormationShadowStrategy.Author,
+                ct: ct,
+                kind: StrategyRepository.KindGapper);
+            if (await strategies.SetBrokerModeAsync([created.Id], "Paper", owner, ct) != 1)
+            {
+                await strategies.DeleteAsync(created.Id, owner, ct);
+                return (null, "could not route the new strategy to Paper");
+            }
+            var mutation = await strategies.SetActiveAsync(created.Id, true, owner, ct, liveActivationConfirmed: false);
+            if (mutation == StrategyMutation.Ok) return (created.Id, null);
+            await strategies.DeleteAsync(created.Id, owner, ct);
+            return (null, $"activation refused ({mutation})");
+        }
+        catch (OperationCanceledException) { throw; }
+        catch (Exception ex)
+        {
+            log.LogWarning(ex, "Formation: arming {Symbol} failed.", symbol);
+            return (null, $"arming failed ({ex.Message})");
+        }
+    }
+
+    private static string Fmt(double? v) => v is { } x ? x.ToString("0.##", CultureInfo.InvariantCulture) : "n/a";
+
+    private async Task BlockedAsync(string symbol, GapperFormationSnapshot snap, string label, IReadOnlyList<Candle> minuteBars,
+        IReadOnlyList<Candle> daily, double? adv20, string why, Guid? owner, CancellationToken ct)
+    {
         var price = minuteBars.Count > 0 ? (double)minuteBars[^1].Close : 0;
         string plan;
         try
@@ -251,15 +327,10 @@ public sealed class GapperFormationScanner(
         }
         catch (Exception ex) { plan = $"plan not composable ({ex.Message})"; }
 
-        var why = !cfg.ArmingEnabled ? $"{FormationSettings.ArmingEnabledKey} is false"
-            : !cfg.IsPaper ? $"{FormationSettings.BrokerModeKey} is not paper"
-            : "arming from formation data is not wired in this build";
         var message = $"{symbol} passed the formation trigger at {label} ET ({trigger.Describe()}): gap {Fmt(snap.GapPct)}%, volRatio {Fmt(snap.VolRatioTod ?? snap.OwnProfileRatio)}x, v3 {Fmt(snap.Velocity3m)}%/min, catalyst {Fmt(snap.CatalystScore)} — NOT armed: {why}. Plan {plan}.";
         var data = JsonSerializer.Serialize(new { symbol, label, snap.GapPct, snap.VolRatioTod, snap.OwnProfileRatio, snap.Velocity3m, snap.Acceleration, snap.DistToPmHighPct, snap.CatalystScore, price, plan, why });
         await audit.LogAsync(BlockedAudit, message, userId: owner, dataJson: data, ct: ct);
         log.LogInformation("Formation: {Message}", message);
-
-        static string Fmt(double? v) => v is { } x ? x.ToString("0.##", CultureInfo.InvariantCulture) : "n/a";
     }
 
     /// <summary>

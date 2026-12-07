@@ -77,8 +77,9 @@ rolls over.
   exits; it is fired by a scheduler job and never shares the Monitor's trading loop. The one
   long-running research worker, the catalyst intake ([§4.4](#IP-§4)), writes research rows only,
   is off by default, and holds no broker client.
-- **Not a trained predictor.** Nothing in the trading path reads a catalyst row or a formation
-  snapshot yet; the gapper study ([§4.4](#IP-§4)) decides whether anything ever will, and its
+- **Not a trained predictor.** Nothing in the trading path reads a catalyst row, and the one
+  formation path that arms (the IP-T634 Paper shadow, below) uses a refuted rule only to measure
+  live-vs-backtest fidelity, never Live; the gapper study ([§4.4](#IP-§4)) decides whether anything ever will, and its
   pre-registered prior is that the honest answer may be "catalyst latency is the edge".
 
 ## 4. Architecture canon {#IP-§4}
@@ -579,8 +580,14 @@ source's switch, Vault key status and session counts (never a key). Float/short-
 new sources are candidate study features, not validated ones, until a pre-registered amendment uses them.
 
 **Formation alert (IP-T447): the study's detector, watch-only.** No trading rule on formation
-snapshots survived validation (H12 -3.45%/trade, H12p -3.93%, H18 -2.36%), so `formation-trigger.json`
-stays all-null and nothing arms. The detector that did survive (H11p: weighted AUC 0.912 vs the
+snapshots survived validation (H12 -3.45%/trade, H12p -3.93%, H18 -2.36%). For the 20-day paper shadow
+(IP-T661) the owner set `formation-trigger.json` on 2026-12-07 (IP-T634) to H12's train-selected config
+(`minVolRatioTod` 10, `minVelocity3m` 0.5): refuted, not promoted, chosen because it is the one rule with a
+backtest to compare against. With `formation.arming.enabled` on and `formation.brokerMode` paper, a symbol's
+first trigger pass of the day arms one active one-share **Paper** shadow Gapper (`FormationShadowStrategy`:
+v3 >= 0.5 entry, 10% stop, velocity-exhaustion exit under 0 %/min on 3 minutes, flat by 09:28 ET), stamps
+its id on the snapshot row and writes a `formation-armed` audit row; the one-per-symbol and three-gapper caps
+still apply, Live is never armed, and every other case writes `formation-blocked` with the reason. The detector that did survive (H11p: weighted AUC 0.912 vs the
 catalyst-latency benchmark's 0.558 on validation) is frozen by `research gappers detector-export` into
 `formation-detector.json` (reproduces 0.912 on export; train rows only, holdout never read). At 08:00 ET
 the recorder scores its universe with it (`FormationDetectorScorer`; the study's own
@@ -992,7 +999,7 @@ MonitorWorker itself has no host-level harness test.
 - **Gapper program (IP-T442–T445)** — the study pipeline (universe, tiered pull, snapshots,
   labels, `test H1..H17`, report) and its verdict; the Monitor half of Steps (row step state,
   transition block, `strategy step --reset`, builder cards); the live formation recorder and the
-  `formation-trigger.json` arming rule (all thresholds null = never arms); catalyst and momentum
+  `formation-trigger.json` arming rule (H12 Paper shadow since IP-T634; all null = never arms); catalyst and momentum
   facts for the voter panel; the time-of-day profile replacing the 20-bar `IsVolumeAbove`
   baseline once `data/tod-profile.json` exists; the short leg only after the long exit survives
   the 20-day paper shadow ([§4.4](#IP-§4)).

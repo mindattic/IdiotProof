@@ -4,7 +4,7 @@ using IdiotProof.Evidence.Gappers;
 
 namespace IdiotProof.Blazor.Tests;
 
-/// <summary>IP-T443: the shipped formation catalogs — the schedule mirrors the study's decision times and the trigger rule is all null, so it never passes.</summary>
+/// <summary>IP-T443: the shipped formation catalogs — the schedule mirrors the study's decision times and the trigger rule is the owner-chosen H12 shadow rule (IP-T634).</summary>
 [TestFixture]
 public sealed class FormationCatalogsTests
 {
@@ -33,13 +33,17 @@ public sealed class FormationCatalogsTests
     }
 
     [Test]
-    public void ShippedTriggerRule_IsAllNull_AndNeverPasses()
+    public void ShippedTriggerRule_IsTheOwnerChosenH12ShadowRule()
     {
+        // IP-T634: the 20-day paper shadow arms on the study's H12 train-selected config (pmVolRatio>=10 v3>=0.5).
         var rule = FormationTriggerRule.Load(StaticCatalogSource.Default);
-        Assert.That(rule.IsSet, Is.False);
-        Assert.That(rule.Passes(Monster()), Is.False);
-        Assert.That(rule.Describe(), Does.StartWith("never"));
+        Assert.That(rule, Is.EqualTo(new FormationTriggerRule(MinVolRatioTod: 10, MinVelocity3m: 0.5)));
+        Assert.That(rule.Passes(Monster()), Is.True);
+        Assert.That(rule.Passes(Monster() with { VolRatioTod = 9.9 }), Is.False);
+        Assert.That(rule.Passes(Monster() with { Velocity3m = 0.49 }), Is.False);
+        Assert.That(rule.Passes(Monster() with { VolRatioTod = null }), Is.False, "a null feature fails closed");
         Assert.That(FormationTriggerRule.Never.Passes(Monster()), Is.False);
+        Assert.That(FormationTriggerRule.Never.Describe(), Does.StartWith("never"));
     }
 
     [Test]

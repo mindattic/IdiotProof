@@ -16,7 +16,7 @@ namespace IdiotProof.Monitor.Tests;
 /// IP-T443: <see cref="GapperFormationScanner"/> writes one row per symbol per decision time (catching up missed
 /// schedule times as of their own instant, never twice), extra rows only for symbols that clear the gap/volume gate
 /// or sit in the deterministic control subset, flags the trigger rule and writes a single formation-blocked audit
-/// row per symbol-day, carries the halt state from a status frame, and the retention helper prunes once per day.
+/// row per symbol-day (or, with arming on a paper route, arms one Paper shadow Gapper, IP-T634), carries the halt state from a status frame, and the retention helper prunes once per day.
 /// Bars come from a scripted source, catalysts and audit rows from an in-memory database; nothing reaches Alpaca.
 /// </summary>
 [TestFixture]
@@ -57,9 +57,12 @@ public sealed class GapperFormationScannerTests
     private static IReadOnlyList<FormationMember> Universe(params string[] symbols) =>
         symbols.Select(s => new FormationMember(s, ["mover"], null, null, null, null)).ToList();
 
-    private GapperFormationScanner Scanner(FormationSchedule? schedule = null, FormationTriggerRule? rule = null) => new(
+    private GapperFormationScanner Scanner(FormationSchedule? schedule = null, FormationTriggerRule? rule = null, bool withStrategies = false) => new(
         bars, new CatalystLookup(db), sink, schedule ?? new FormationSchedule(FormationCatalogs.DefaultDecisionTimesEt), rule ?? FormationTriggerRule.Never,
-        state, new AuditLogRepository(db, NullLogger<AuditLogRepository>.Instance), TimeProvider.System, NullLogger<GapperFormationScanner>.Instance);
+        state, new AuditLogRepository(db, NullLogger<AuditLogRepository>.Instance), TimeProvider.System, NullLogger<GapperFormationScanner>.Instance,
+        strategies: withStrategies ? new StrategyRepository(db) : null);
+
+    private static FormationConfig Arming(string brokerMode = "paper") => Config(controlOneIn: 1_000_000) with { ArmingEnabled = true, BrokerMode = brokerMode };
 
     private static FormationSchedule LateOnly() => new([new TimeSpan(9, 45, 0)]);
 
@@ -174,6 +177,65 @@ public sealed class GapperFormationScannerTests
         });
         await using var c = await db.CreateDbContextAsync();
         Assert.That(await c.Strategies.CountAsync(), Is.Zero, "the recorder never arms");
+    }
+
+    [Test]
+    public async Task ArmingOn_PaperRoute_ArmsOneSharePaperShadowGapper_OncePerSymbolDay()
+    {
+        var scanner = Scanner(LateOnly(), new FormationTriggerRule(MinGapPct: 10), withStrategies: true);
+        await scanner.TickAsync(Et(8, 35, 2), Universe("GAPR", "QUIET"), Arming(), null, owner, CancellationToken.None);
+        await scanner.TickAsync(Et(8, 40, 2), Universe("GAPR", "QUIET"), Arming(), null, owner, CancellationToken.None);
+
+        await using var c = await db.CreateDbContextAsync();
+        var strategies = await c.Strategies.AsNoTracking().ToListAsync();
+        var rows = await RowsAsync("GAPR");
+        var armed = await AuditAsync(GapperFormationScanner.ArmedAudit);
+        Assert.Multiple(() =>
+        {
+            Assert.That(strategies, Has.Count.EqualTo(1), "one shadow Gapper per symbol-day");
+            var s = strategies.Single();
+            Assert.That(s.Symbol, Is.EqualTo("GAPR"));
+            Assert.That(s.IsActive, Is.True);
+            Assert.That(s.BrokerMode, Is.EqualTo("Paper"));
+            Assert.That(s.Kind, Is.EqualTo(StrategyRepository.KindGapper));
+            Assert.That(s.OwnerUserId, Is.EqualTo(owner));
+            Assert.That(s.Author, Is.EqualTo(FormationShadowStrategy.Author));
+            var def = IdiotProof.Scripting.StrategyJson.Deserialize(s.ScriptJson!);
+            Assert.That(def.Quantity, Is.EqualTo(1), "always one share");
+            Assert.That(def.NotionalAmount, Is.Null);
+            Assert.That(rows[0].ArmedStrategyId, Is.EqualTo(s.Id), "the arming row carries the strategy id");
+            Assert.That(rows[1].ArmedStrategyId, Is.Null);
+            Assert.That(armed, Has.Count.EqualTo(1));
+            Assert.That(armed[0].Message, Does.Contain("ARMED Paper shadow Gapper").And.Contain("H12"));
+        });
+        Assert.That(await AuditAsync(GapperFormationScanner.BlockedAudit), Is.Empty);
+    }
+
+    [Test]
+    public async Task ArmingOn_NonPaperRoute_StillBlocks_AndNeverArms()
+    {
+        var scanner = Scanner(LateOnly(), new FormationTriggerRule(MinGapPct: 10), withStrategies: true);
+        await scanner.TickAsync(Et(8, 35, 2), Universe("GAPR"), Arming("live"), null, owner, CancellationToken.None);
+
+        var blocked = await AuditAsync(GapperFormationScanner.BlockedAudit);
+        Assert.That(blocked.Single().Message, Does.Contain("NOT armed").And.Contain(FormationSettings.BrokerModeKey));
+        await using var c = await db.CreateDbContextAsync();
+        Assert.That(await c.Strategies.CountAsync(), Is.Zero);
+    }
+
+    [Test]
+    public async Task ArmingOn_SymbolAlreadyActive_BlocksWithTheReason()
+    {
+        var repo = new StrategyRepository(db);
+        var existing = await repo.CreateAsync(owner, "GAPR other", "GAPR", FormationShadowStrategy.Compose("GAPR").ToScript());
+        Assert.That(await repo.SetActiveAsync(existing.Id, true, owner), Is.EqualTo(StrategyMutation.Ok));
+
+        var scanner = Scanner(LateOnly(), new FormationTriggerRule(MinGapPct: 10), withStrategies: true);
+        await scanner.TickAsync(Et(8, 35, 2), Universe("GAPR"), Arming(), null, owner, CancellationToken.None);
+
+        Assert.That((await AuditAsync(GapperFormationScanner.BlockedAudit)).Single().Message, Does.Contain("already has an active strategy"));
+        await using var c = await db.CreateDbContextAsync();
+        Assert.That(await c.Strategies.CountAsync(), Is.EqualTo(1));
     }
 
     [Test]
