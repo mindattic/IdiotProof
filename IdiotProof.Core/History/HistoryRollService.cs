@@ -88,7 +88,7 @@ public sealed class HistoryRollService(
         var trimmed = await TrimAsync(cutoff, req.DryRun, ct).ConfigureAwait(false);
 
         await using var c = await history.OpenAsync(ct).ConfigureAwait(false);
-        var newest = await ScalarDateAsync(c, "SELECT MAX(DateEt) FROM dbo.DailyBars", ct).ConfigureAwait(false);
+        var newest = await ScalarDateAsync(c, NewestFullDaySql, ct).ConfigureAwait(false);
         var days = DaysToFill(newest, cutoff, through, req.MaxDays);
         if (req.DryRun)
         {
@@ -201,16 +201,26 @@ public sealed class HistoryRollService(
 
     private static async Task<DateOnly?> ScalarDateAsync(SqlConnection c, string sql, CancellationToken ct)
     {
-        await using var q = new SqlCommand(sql, c);
+        await using var q = new SqlCommand(sql, c) { CommandTimeout = 0 };
         return await q.ExecuteScalarAsync(ct).ConfigureAwait(false) is DateTime d ? DateOnly.FromDateTime(d) : null;
     }
 
     // ── c. daily bars, market-wide ───────────────────────────────────────
 
     /// <summary>Every symbol held with a daily bar in the 30 days before the newest held day (a delisted symbol stops being asked for).</summary>
+    /// <summary>
+    /// The newest day held for the whole market: the latest DateEt whose symbol count is at least half the busiest day's in the
+    /// last 90 days. A watchlist-only writer leaves a few hundred symbols on later days; MAX(DateEt) alone would read those as
+    /// up to date and never fill the rest of the market.
+    /// </summary>
+    private const string NewestFullDaySql = """
+        SELECT MAX(d.DateEt) FROM (SELECT DateEt, COUNT(*) AS n, MAX(COUNT(*)) OVER () AS peak FROM dbo.DailyBars
+            WHERE DateEt >= DATEADD(day, -90, (SELECT MAX(DateEt) FROM dbo.DailyBars)) GROUP BY DateEt) d WHERE d.n * 2 >= d.peak
+        """;
+
     private static async Task<List<string>> SymbolsAsync(SqlConnection c, CancellationToken ct)
     {
-        await using var q = new SqlCommand("SELECT DISTINCT Symbol FROM dbo.DailyBars WHERE DateEt >= DATEADD(day, -30, (SELECT MAX(DateEt) FROM dbo.DailyBars)) ORDER BY Symbol", c) { CommandTimeout = 0 };
+        await using var q = new SqlCommand("SELECT DISTINCT Symbol FROM dbo.DailyBars WHERE DateEt >= DATEADD(day, -30, (" + NewestFullDaySql + ")) ORDER BY Symbol", c) { CommandTimeout = 0 };
         var list = new List<string>();
         await using var r = await q.ExecuteReaderAsync(ct).ConfigureAwait(false);
         while (await r.ReadAsync(ct).ConfigureAwait(false)) list.Add(r.GetString(0));
