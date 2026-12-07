@@ -107,6 +107,11 @@ public static class CoreServiceRegistration
             sp.GetService<IdiotProof.DataFeeds.ISplitSource>(), sp.GetService<IdiotProof.Core.Services.AlpacaNewsService>(),
             sp.GetService<IdiotProof.Core.Catalysts.EdgarTickerMap>(), sp.GetService<IdiotProof.Core.Catalysts.EdgarSubmissions>(),
             sp.GetService<IHttpClientFactory>(), sp.GetService<IdiotProof.Core.Catalysts.EdgarRateGate>()));
+        services.AddScoped(sp => new IdiotProof.Core.History.HistoryRollService(
+            sp.GetRequiredService<IdiotProof.Core.History.HistoryDatabase>(), sp.GetRequiredService<IdiotProof.Core.History.HistoryBackfillService>(),
+            sp.GetRequiredService<IdiotProof.DataFeeds.IMarketDataFeed>(), sp.GetService<TimeProvider>() ?? TimeProvider.System,
+            sp.GetRequiredService<Microsoft.Extensions.Logging.ILogger<IdiotProof.Core.History.HistoryRollService>>(),
+            sp.GetService<IdiotProof.DataFeeds.ISplitSource>(), sp.GetService<IdiotProof.Core.Services.AlpacaNewsService>()));
 
         services.AddScoped<IdiotProof.Core.History.HistoryReadThrough>();
 

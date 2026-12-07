@@ -661,6 +661,20 @@ from the issuer's SEC submissions history, not full-text search, with the primar
 a Form 4's raw XML can be fetched; a stopped history server falls back to the live calls, unstored.
 Backups: IP-T449.
 
+**Rolling five-year window (IP-T793).** The history holds the latest five years through yesterday and
+nothing older (owner: anything older is noise for finding what causes gappers). `history roll`
+(`HistoryRollService`), run nightly at 20:30 ET by MindAttic.Scheduler's `IdiotProof.HistoryRoll` job
+(`tools/history-roll.ps1`), first deletes in batches every row before the cutoff (today minus `--years`,
+ET midnight for UTC-stamped minute bars and news) from MinuteBars, DailyBars, Coverage, News with its
+NewsSymbols, Filings, Splits and CoverageRanges, clips ranges that straddle the cutoff to start on it and
+drops finished backfill jobs that ended before it; then requeues stale running jobs; then pulls daily bars
+market-wide (100 symbols a request, every symbol with a held bar in the last 30 held days) for each trading
+day after the newest held one, saved with 1Day coverage; then 1-minute extended-hours bars through the
+read-through store for each day whose high is at least `--gap-pct` (20) over the prior close, split-aware,
+and the session before it, re-checking the last five sessions so a cut-short run resumes; then market-wide
+news day by day (coverage under `*`) and the reference pass. `--max-days` caps one run's catch-up;
+`--dry-run` only counts. Each run writes one `history` audit line.
+
 **How to research a feature.** [`docs/RESEARCH_PLAYBOOK.md`](RESEARCH_PLAYBOOK.md) records this
 study's method as the template for any feature that rests on a market claim: survey, pre-register,
 locked holdout, look-ahead audit, shared live/backtest code, counted corrections, amendments before

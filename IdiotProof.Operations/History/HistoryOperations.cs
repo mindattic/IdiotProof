@@ -152,3 +152,53 @@ public sealed class HistoryBackfillOperation : IOperation<HistoryBackfillArgs>
         return OperationResult.Ok(new { queued, reference }, string.Join("\n", lines));
     }
 }
+
+public sealed record HistoryRollArgs
+{
+    [Option("dry-run", Description = "Only report what the trim would delete and which days would be filled; writes and fetches nothing.", Short = 'n')]
+    public bool DryRun { get; init; }
+
+    [Option("years", Description = "Years of history to keep, through yesterday (default 5). Everything older is deleted.")]
+    public int Years { get; init; } = HistoryRollService.DefaultYears;
+
+    [Option("max-days", Description = "Most trading days of daily bars (and calendar days of news) one run catches up (default 60).")]
+    public int MaxDays { get; init; } = HistoryRollService.DefaultMaxDays;
+
+    [Option("gap-pct", Description = "A day whose high is at least this % over the prior close gets 1-minute bars for it and the session before (default 20).")]
+    public decimal GapPct { get; init; } = HistoryRollService.DefaultGapPct;
+}
+
+[Operation("history roll", Summary = "Keep the permanent history a rolling window (IP-T793): delete everything older than --years (default 5) before today, then fill what is missing through yesterday: daily bars market-wide, 1-minute bars for each new gapper day and the session before, market-wide news, splits and EDGAR filings. Idempotent; resumes where the last run stopped.", Risk = OperationRisk.Write,
+    Description = "Deletes from and writes to the history database; reads market data and news from Alpaca (100 symbols a request) and filings from EDGAR. Run nightly by MindAttic.Scheduler's IdiotProof.HistoryRoll job (tools/history-roll.ps1).")]
+[Example("idiotproof history roll --dry-run")]
+[Example("idiotproof history roll")]
+[Example("idiotproof history roll --years 5 --max-days 30")]
+public sealed class HistoryRollOperation : IOperation<HistoryRollArgs>
+{
+    public async Task<OperationResult> ExecuteAsync(HistoryRollArgs args, OperationContext ctx)
+    {
+        if (args.Years is < 1 or > 30) return OperationResult.Usage("--years must be 1-30.");
+        if (args.MaxDays is < 1 or > 2000) return OperationResult.Usage("--max-days must be 1-2000.");
+        if (args.GapPct <= 0) return OperationResult.Usage("--gap-pct must be above 0.");
+        var h = ctx.Get<HistoryDatabase>();
+        try
+        {
+            var r = await ctx.Get<HistoryRollService>().RunAsync(new HistoryRollRequest(args.Years, args.MaxDays, args.GapPct, args.DryRun), ctx.CancellationToken);
+            if (!r.DryRun && ctx.Services.GetService(typeof(IdiotProof.Core.Services.AuditLogRepository)) is IdiotProof.Core.Services.AuditLogRepository audit)
+                await audit.LogAsync("history", r.Summary, ct: CancellationToken.None);
+            var table = new TextTable { MaxWidth = ctx.Width }.Column("table").Column(r.DryRun ? "would delete" : "deleted", Align.Right);
+            foreach (var t in r.Trimmed) table.Row(t.Table, t.Rows.ToString("N0"));
+            var lines = new List<string> { r.Summary, "", table.Render() };
+            lines.AddRange(r.Notes.Select(n => "note: " + n));
+            return OperationResult.Ok(r, string.Join("\n", lines));
+        }
+        catch (SqlException ex)
+        {
+            return OperationResult.Blocked($"History database unreachable ({h.DatabaseName}): {ex.Message}");
+        }
+        catch (IdiotProof.Core.Hosting.DatabaseNotProvisionedException ex)
+        {
+            return OperationResult.Blocked(ex.Message);
+        }
+    }
+}

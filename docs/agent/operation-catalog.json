@@ -16038,6 +16038,124 @@
       }
     },
     {
+      "name": "history roll",
+      "noun": "history",
+      "verb": "roll",
+      "tool_name": "history_roll",
+      "summary": "Keep the permanent history a rolling window (IP-T793): delete everything older than --years (default 5) before today, then fill what is missing through yesterday: daily bars market-wide, 1-minute bars for each new gapper day and the session before, market-wide news, splits and EDGAR filings. Idempotent; resumes where the last run stopped.",
+      "description": "Deletes from and writes to the history database; reads market data and news from Alpaca (100 symbols a request) and filings from EDGAR. Run nightly by MindAttic.Scheduler\u0027s IdiotProof.HistoryRoll job (tools/history-roll.ps1).",
+      "risk": "write",
+      "usage": "idiotproof history roll [--dry-run] [--years \u003Cint\u003E] [--max-days \u003Cint\u003E] [--gap-pct \u003Cdecimal\u003E]",
+      "parameters": [
+        {
+          "name": "dry-run",
+          "json_name": "dry_run",
+          "kind": "option",
+          "position": null,
+          "short": "n",
+          "type": "bool",
+          "value_kind": "bool",
+          "format": "true or false",
+          "required": false,
+          "description": "Only report what the trim would delete and which days would be filled; writes and fetches nothing.",
+          "default": false,
+          "enum_values": null,
+          "example": true,
+          "example_source": "example"
+        },
+        {
+          "name": "years",
+          "json_name": "years",
+          "kind": "option",
+          "position": null,
+          "short": null,
+          "type": "int",
+          "value_kind": "int",
+          "format": "a whole number",
+          "required": false,
+          "description": "Years of history to keep, through yesterday (default 5). Everything older is deleted.",
+          "default": 5,
+          "enum_values": null,
+          "example": 5,
+          "example_source": "example"
+        },
+        {
+          "name": "max-days",
+          "json_name": "max_days",
+          "kind": "option",
+          "position": null,
+          "short": null,
+          "type": "int",
+          "value_kind": "int",
+          "format": "a whole number",
+          "required": false,
+          "description": "Most trading days of daily bars (and calendar days of news) one run catches up (default 60).",
+          "default": 60,
+          "enum_values": null,
+          "example": 30,
+          "example_source": "example"
+        },
+        {
+          "name": "gap-pct",
+          "json_name": "gap_pct",
+          "kind": "option",
+          "position": null,
+          "short": null,
+          "type": "decimal",
+          "value_kind": "decimal",
+          "format": "a number",
+          "required": false,
+          "description": "A day whose high is at least this % over the prior close gets 1-minute bars for it and the session before (default 20).",
+          "default": 20,
+          "enum_values": null,
+          "example": 20,
+          "example_source": "default"
+        }
+      ],
+      "examples": [
+        {
+          "command_line": "idiotproof history roll --dry-run",
+          "description": null
+        },
+        {
+          "command_line": "idiotproof history roll",
+          "description": null
+        },
+        {
+          "command_line": "idiotproof history roll --years 5 --max-days 30",
+          "description": null
+        }
+      ],
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "description": "Keep the permanent history a rolling window (IP-T793): delete everything older than --years (default 5) before today, then fill what is missing through yesterday: daily bars market-wide, 1-minute bars for each new gapper day and the session before, market-wide news, splits and EDGAR filings. Idempotent; resumes where the last run stopped.",
+        "properties": {
+          "dry_run": {
+            "type": "boolean",
+            "description": "Only report what the trim would delete and which days would be filled; writes and fetches nothing.",
+            "default": false
+          },
+          "years": {
+            "type": "integer",
+            "description": "Years of history to keep, through yesterday (default 5). Everything older is deleted.",
+            "default": 5
+          },
+          "max_days": {
+            "type": "integer",
+            "description": "Most trading days of daily bars (and calendar days of news) one run catches up (default 60).",
+            "default": 60
+          },
+          "gap_pct": {
+            "type": "number",
+            "description": "A day whose high is at least this % over the prior close gets 1-minute bars for it and the session before (default 20).",
+            "default": 20
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
       "name": "history status",
       "noun": "history",
       "verb": "status",
