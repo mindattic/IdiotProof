@@ -231,7 +231,7 @@ public static class ResearchDatabase
 {
     public const string EnvVar = "ConnectionStrings__IdiotProofResearch";
     public const string ConfigurationName = "IdiotProofResearch";
-    public const string DefaultTemplate = CloudDatabases.ResearchTemplate;
+    public static string DefaultTemplate => CloudDatabases.ResearchTemplate;
 
     public static string Template(IConfiguration? configuration) =>
         Environment.GetEnvironmentVariable(EnvVar) is { Length: > 0 } env ? env

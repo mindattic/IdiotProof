@@ -9,7 +9,7 @@ namespace IdiotProof.Core.Data;
 /// (add/update/script). Connection-string resolution mirrors runtime exactly:
 /// env var → fallback to the local trading database
 /// (<see cref="IdiotProof.Core.Hosting.CloudDatabases.Main"/>, IP-T667). With
-/// <c>ConnectionStrings__IdiotProof</c> unset <c>dotnet ef database update</c> targets the same LocalDB
+/// <c>ConnectionStrings__IdiotProof</c> unset <c>dotnet ef database update</c> targets the same mindattic-01
 /// database the Hub trades on: point the variable at a scratch database first when trying a migration out.
 /// </summary>
 public sealed class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>

@@ -18,7 +18,7 @@ namespace IdiotProof.Core.History;
 public sealed class HistoryDatabase(string connectionString)
 {
     public const string EnvVar = "ConnectionStrings__IdiotProofHistory";
-    public const string DefaultConnectionString = IdiotProof.Core.Hosting.CloudDatabases.History;
+    public static string DefaultConnectionString => IdiotProof.Core.Hosting.CloudDatabases.History;
 
     public string ConnectionString => connectionString;
 

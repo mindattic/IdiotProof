@@ -55,8 +55,8 @@ public sealed class CoreHostOptions
 /// </summary>
 public static class CoreServiceRegistration
 {
-    /// <summary>The last resort when nothing is configured: the shared Azure SQL database, signed in as the developer (IP-T545). Never a local instance.</summary>
-    public const string DefaultConnectionString = CloudDatabases.Main;
+    /// <summary>The last resort when nothing is configured: the Vault Databases entry IdiotProof on mindattic-01 (IP-T796). Never a local instance.</summary>
+    public static string DefaultConnectionString => CloudDatabases.Main;
 
     /// <summary>Env var <c>ConnectionStrings__IdiotProof</c> → configuration → <see cref="CloudDatabases.Main"/> (same for every host and for design time).</summary>
     public static string ResolveConnectionString(IConfiguration configuration) =>
