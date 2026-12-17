@@ -3,6 +3,7 @@
        help, version, owner defaults and Hub lifecycle runs on the Hub (POST /api/op). It references
        IdiotProof.Operations so help and `agent bootstrap` work with the Hub down (IP-T60). -->
   <PropertyGroup>
+    <ApplicationIcon>..\assets\hub.ico</ApplicationIcon>
     <OutputType>Exe</OutputType>
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
