@@ -2,7 +2,7 @@
 # IdiotProof
 
 <!-- mindattic:showcase -->
-**[&#9654; Watch the tour and see screenshots on mindattic.com](https://mindattic.com/projects/idiotproof/)**
+[![IdiotProof tour](https://mindattic.com/projects/idiotproof/shots/idiotproof-shot-00.jpg)](https://mindattic.com/projects/idiotproof/)
 <!-- /mindattic:showcase -->
 
 Describe a trade in plain English and IdiotProof turns it into a strategy that a 24/7 Monitor evaluates against live market data, firing only when its conditions, an LLM panel and a risk guard all agree.
