@@ -1233,3 +1233,4 @@ updated: 2026-10-03
 | IP-T801 | 2026-12-18 | fix | closed | Pin Microsoft.EntityFrameworkCore.SqlServer to 10.0.16 in Core: the floating 10.0.* let Cli/Mcp keep a stale 10.0.15 restore while Core compiled against 10.0.16, giving CS1705 at publish and a deployed idiotproof.exe that dies with ReflectionTypeLoadException (missing EF 10.0.16) | — |
 | IP-T802 | 2026-12-18 | fix | open | IdiotProof.Hub, .Mcp and .ResearchScanner still float 10.0.* Hosting package versions; stale restores mismatch them as EF did (CS1705, IP-T801) - pin them | — |
 | IP-T803 | 2026-12-18 | fix | open | idiotproof.exe hangs instead of failing fast when the Hub isn't reachable; the 5-minute Scheduler job IdiotProof.AllDayMovers then piles up hung CLIs that lock the deployed exe | — |
+| IP-T804 | 2026-12-20 | chore | closed | Ignore .agent/agent-session.json and its numbered handoff archives (runtime quicksave state, not source); untrack the live file | ed484e6d |
