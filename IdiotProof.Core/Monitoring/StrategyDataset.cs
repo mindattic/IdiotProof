@@ -24,7 +24,7 @@ namespace IdiotProof.Core.Monitoring;
 public static class StrategyDataset
 {
     /// <summary>Where the dataset is written unless a caller names another folder.</summary>
-    public const string DefaultDatasetDir = @"D:\Projects\MindAttic\MindAttic.Web\mindattic.com\idiotproof\dataset";
+    public const string DefaultDatasetDir = @"D:\Projects\MindAttic\mindattic.com\idiotproof\dataset";
 
     /// <summary>The legacy `replay-export` command: migrate, then <see cref="ExportToAsync"/>.</summary>
     public static async Task ExportAsync(IServiceProvider sp, Dictionary<string, string> opt)

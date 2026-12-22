@@ -34,7 +34,7 @@ public static partial class StrategyReplay
     private const int CandleWindow = 240; // trailing 4h — matches MonitorWorker
 
     /// <summary>Where the replay archive pages are written unless a caller names another folder.</summary>
-    public const string DefaultArchiveRoot = @"D:\Projects\MindAttic\MindAttic.Web\mindattic.com\idiotproof\replays";
+    public const string DefaultArchiveRoot = @"D:\Projects\MindAttic\mindattic.com\idiotproof\replays";
 
     /// <summary>
     /// The whole strategy library a ticker/day can be replayed against: the classic gapper (a
