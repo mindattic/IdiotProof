@@ -5,7 +5,8 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/inject-digest.ps1\""
+                        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/inject-digest.ps1\"",
+                        "timeout": 300
                     }
                 ]
             },
@@ -14,7 +15,7 @@
                     {
                         "type": "command",
                         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/build-idiotproof-mcp.ps1\"",
-                        "timeout": 180
+                        "timeout": 300
                     }
                 ]
             },
@@ -23,7 +24,7 @@
                     {
                         "type": "command",
                         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/start-hub.ps1\"",
-                        "timeout": 120
+                        "timeout": 300
                     }
                 ]
             },
@@ -32,7 +33,7 @@
                     {
                         "type": "command",
                         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/.claude/hooks/list-commands.ps1\"",
-                        "timeout": 20
+                        "timeout": 300
                     }
                 ]
             }
