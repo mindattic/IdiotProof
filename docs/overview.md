@@ -695,7 +695,7 @@ Nine specs in `cypress/e2e/` cover a smoke test, strategy authoring and the save
 
 ## Root scripts
 
-- `run.ps1`: the MindAttic run menu (MAT-T550, IP-T786; `run.bat` opens it). 1) Redeploy builds Release through `tools\publish-release.ps1` and deploys it to `<Release folder>\IdiotProof` (`R:\Apps\IdiotProof` here): `Hub\idiotproof-hub.exe`, `Cli\idiotproof.exe` (put on the user PATH) and `Mcp\idiotproof-mcp.exe`. A running deployed Hub is asked to stop gracefully first (`idiotproof hub stop`). 3) Run Release starts the deployed Hub through the deployed CLI's `hub start`; `13` is Deploy & Run. The scheduler jobs (`tools\scheduled-job.ps1`, `tools\retire-gappers.ps1`) and `idiotproof.cmd` find the deployed CLI through `tools\deploy-folder.ps1`.
+- `run.ps1`: the MindAttic run menu (MAT-T550, IP-T786; `run.bat` opens it). [2] Redeploy builds Release through `tools\publish-release.ps1` and deploys it to `<Release folder>\IdiotProof` (`R:\Apps\IdiotProof` here): `Hub\idiotproof-hub.exe`, `Cli\idiotproof.exe` (put on the user PATH) and `Mcp\idiotproof-mcp.exe`. A running deployed Hub is asked to stop gracefully first (`idiotproof hub stop`). [1] Run starts the deployed Hub through the deployed CLI's `hub start`; `21` is Redeploy, then Run. The scheduler jobs (`tools\scheduled-job.ps1`, `tools\retire-gappers.ps1`) and `idiotproof.cmd` find the deployed CLI through `tools\deploy-folder.ps1`.
 - `zzz_Export.bat`, `zzz_Backup.bat`: local convenience wrappers.
 - `tools/azure-provision.md` documents one-time infrastructure steps; `tools/seed-*.sql` seed example strategies.
 - `tools/codex.ps1`: the documentation-canon tool (see [Documentation](#documentation)).
