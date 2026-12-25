@@ -72,8 +72,8 @@ public class HistoryRollWindowTests
         {
             Assert.That(HistoryRollService.IsGapper(1.20m, 1.00m, 20m), Is.True);
             Assert.That(HistoryRollService.IsGapper(1.19m, 1.00m, 20m), Is.False);
-            Assert.That(HistoryRollService.IsGapper(12.00m, 1.00m, 20m, splitOld: 10m, splitNew: 1m), Is.False, "a 1-for-10 reverse split is not a gap");
-            Assert.That(HistoryRollService.IsGapper(12.00m, 1.00m, 20m, splitOld: 1m, splitNew: 1m), Is.True);
+            Assert.That(HistoryRollService.IsGapper(11.99m, 1.00m, 20m, splitOld: 10m, splitNew: 1m), Is.False, "a 1-for-10 reverse split is not a gap");
+            Assert.That(HistoryRollService.IsGapper(11.99m, 1.00m, 20m, splitOld: 1m, splitNew: 1m), Is.True);
             Assert.That(HistoryRollService.IsGapper(5m, 0m, 20m), Is.False, "no prior close");
         });
     }
