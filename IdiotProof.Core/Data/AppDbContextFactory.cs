@@ -7,9 +7,9 @@ namespace IdiotProof.Core.Data;
 /// Design-time factory for <c>dotnet ef</c> tooling. Runtime DbContext is
 /// built via DI in Program.cs; this factory only fires for migration commands
 /// (add/update/script). Connection-string resolution mirrors runtime exactly:
-/// env var → fallback to the local trading database
-/// (<see cref="IdiotProof.Core.Hosting.CloudDatabases.Main"/>, IP-T667). With
-/// <c>ConnectionStrings__IdiotProof</c> unset <c>dotnet ef database update</c> targets the same mindattic-01
+/// env var → the Vault Databases entry IdiotProof
+/// (<see cref="IdiotProof.Core.Hosting.CloudDatabases.Main"/>, IP-T796). With
+/// <c>ConnectionStrings__IdiotProof</c> unset <c>dotnet ef database update</c> targets the same
 /// database the Hub trades on: point the variable at a scratch database first when trying a migration out.
 /// </summary>
 public sealed class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>

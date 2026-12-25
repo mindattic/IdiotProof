@@ -1,6 +1,6 @@
 // No namespace on purpose: a [SetUpFixture] covers only its own namespace, so this one covers the whole assembly.
 /// <summary>
-/// IP-T545: with nothing configured the app resolves its databases to the real Azure SQL ones
+/// IP-T545: with nothing configured the app resolves its databases to the real ones named by the Vault Databases entries
 /// (<see cref="IdiotProof.Core.Hosting.CloudDatabases"/>), and a developer's or the Hub service's machine may carry
 /// the real connection strings in its environment. For the whole test run the three variables are pinned to a
 /// server that cannot answer, so a test that builds the app's service graph can never open, let alone write, a real

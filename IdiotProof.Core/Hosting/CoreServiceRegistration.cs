@@ -55,7 +55,7 @@ public sealed class CoreHostOptions
 /// </summary>
 public static class CoreServiceRegistration
 {
-    /// <summary>The last resort when nothing is configured: the Vault Databases entry IdiotProof on mindattic-01 (IP-T796). Never a local instance.</summary>
+    /// <summary>The last resort when nothing is configured: the Vault Databases entry IdiotProof (IP-T796).</summary>
     public static string DefaultConnectionString => CloudDatabases.Main;
 
     /// <summary>Env var <c>ConnectionStrings__IdiotProof</c> → configuration → <see cref="CloudDatabases.Main"/> (same for every host and for design time).</summary>
@@ -97,7 +97,7 @@ public static class CoreServiceRegistration
             sql => sql.EnableRetryOnFailure(maxRetryCount: 6, maxRetryDelay: TimeSpan.FromSeconds(30), errorNumbersToAdd: new[] { 40613, 40197, 40501, 49918, 49919, 49920 })));
         services.AddScoped<AppDbContext>(sp => sp.GetRequiredService<IDbContextFactory<AppDbContext>>().CreateDbContext());
 
-        // ── Permanent market history (IP-T454): its own database, IdiotProof_History on Azure SQL (CloudDatabases.History) unless
+        // ── Permanent market history (IP-T454): its own database, IdiotProof_History, from the Vault Databases entry IdiotProofHistory (CloudDatabases.History) unless
         //    ConnectionStrings__IdiotProofHistory / ConnectionStrings:IdiotProofHistory says otherwise ──
         services.AddSingleton(_ => IdiotProof.Core.History.HistoryDatabase.FromEnvironment(configuration.GetConnectionString("IdiotProofHistory")));
         services.AddScoped(sp => new IdiotProof.Core.History.HistoryBackfillService(

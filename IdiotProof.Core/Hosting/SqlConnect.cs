@@ -224,7 +224,7 @@ public static class SqlConnect
 /// Connection strings of the research databases (IP-T542). A study names its own database
 /// (<c>IdiotProof_Research_GAP</c>, <c>IdiotProof_Research_T375</c>, ...), so one template carries the server and
 /// the credentials and the database name is put in per run: env <c>ConnectionStrings__IdiotProofResearch</c>, then
-/// configuration <c>ConnectionStrings:IdiotProofResearch</c>, then <see cref="CloudDatabases.ResearchTemplate"/> (IP-T545; never a local instance). Whatever database the template names
+/// configuration <c>ConnectionStrings:IdiotProofResearch</c>, then <see cref="CloudDatabases.ResearchTemplate"/> (the Vault Databases entry IdiotProofResearch, IP-T796). Whatever database the template names
 /// is replaced.
 /// </summary>
 public static class ResearchDatabase

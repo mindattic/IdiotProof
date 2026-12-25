@@ -41,8 +41,8 @@ using Microsoft.EntityFrameworkCore;
 //       drains running operations, stops the Monitor loop, releases the leader lease — IP-T79)
 
 // Windows Service hosting (IP-T76): the same binary runs as a service, installed by
-// `idiotproof hub install-service` / tools\install-hub-service.ps1 to run as the USER (LocalDB and
-// the Data Protection ring are per-user). A service starts in System32 with no visible window, so
+// `idiotproof hub install-service` / tools\install-hub-service.ps1 to run as the USER (the MindAttic
+// Vault and the Data Protection ring are per-user). A service starts in System32 with no visible window, so
 // it roots itself at its exe folder and mirrors its would-be window to Logs\hub-service.log.
 // Operation output promises culture-invariant numbers, but several renderers format with the current
 // culture: on a de-DE host they printed "0,5" and "1.234". Pin the Hub (every operation runs here).

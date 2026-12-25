@@ -5583,7 +5583,7 @@ Changes saved state. Times are US Eastern.
     },
     "research_db": {
       "type": "string",
-      "description": "Research database name on the research server (ConnectionStrings__IdiotProofResearch, default the Azure SQL server; default name IdiotProof_Research_GAP).",
+      "description": "Research database name on the research server (ConnectionStrings__IdiotProofResearch, default the Vault Databases entry IdiotProofResearch; default name IdiotProof_Research_GAP).",
       "default": "IdiotProof_Research_GAP"
     },
     "app_cache": {
@@ -5664,7 +5664,7 @@ Changes saved state. Times are US Eastern.
 
 The permanent market history database (IP-T454): its server and size, rows per table (minute bars, daily bars, splits, news, filings), symbols covered per kind, the newest coverage, and the backfill queue.
 
-Reads the history database (ConnectionStrings__IdiotProofHistory, default IdiotProof_History on the Azure SQL server, signed in as you). Creates the schema if it is missing; never fetches data.
+Reads the history database (ConnectionStrings__IdiotProofHistory, default the Vault Databases entry IdiotProofHistory). Creates the schema if it is missing; never fetches data.
 
 CLI equivalent: idiotproof history status
 Examples:

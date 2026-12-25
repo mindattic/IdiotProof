@@ -56,8 +56,8 @@ public sealed class ProcessServiceCommandRunner : IServiceCommandRunner
 
 /// <summary>
 /// The sc.exe / reg.exe lines that install the Hub as a Windows service running as the USER
-/// (IP-T76/IP-T84): LocalDB and the Data Protection ring are per-user, so LocalSystem would see
-/// an empty database and could not decrypt anyone's broker keys.
+/// (IP-T76/IP-T84): the MindAttic Vault (which holds the database entries) and the Data Protection ring
+/// are per-user, so LocalSystem could neither open the databases nor decrypt anyone's broker keys.
 /// </summary>
 public static class HubServiceCommands
 {

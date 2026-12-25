@@ -4,9 +4,10 @@
     Registers the IdiotProof Hub as a Windows service that runs as the CURRENT USER (IP-T288).
 
 .DESCRIPTION
-    The Hub must run as you, not LocalSystem: LocalDB ((localdb)\MSSQLLocalDB) and the Data
-    Protection key ring that decrypts your broker keys are per-user, so a LocalSystem service would
-    see an empty database and could not read anyone's keys.
+    The Hub must run as you, not LocalSystem: the MindAttic Vault (%APPDATA%\MindAttic) that holds
+    the Databases entries and their passwords, and the Data Protection key ring that decrypts your
+    broker keys, are per-user, so a LocalSystem service could neither open the databases nor read
+    anyone's keys.
 
     What it does (elevating itself if needed):
       1. asks for your Windows password (Get-Credential, pre-filled with DOMAIN\you);

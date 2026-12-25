@@ -15901,7 +15901,7 @@
           "value_kind": "string",
           "format": "text",
           "required": false,
-          "description": "Research database name on the research server (ConnectionStrings__IdiotProofResearch, default the Azure SQL server; default name IdiotProof_Research_GAP).",
+          "description": "Research database name on the research server (ConnectionStrings__IdiotProofResearch, default the Vault Databases entry IdiotProofResearch; default name IdiotProof_Research_GAP).",
           "default": "IdiotProof_Research_GAP",
           "enum_values": null,
           "example": "IdiotProof_Research_GAP",
@@ -16006,7 +16006,7 @@
           },
           "research_db": {
             "type": "string",
-            "description": "Research database name on the research server (ConnectionStrings__IdiotProofResearch, default the Azure SQL server; default name IdiotProof_Research_GAP).",
+            "description": "Research database name on the research server (ConnectionStrings__IdiotProofResearch, default the Vault Databases entry IdiotProofResearch; default name IdiotProof_Research_GAP).",
             "default": "IdiotProof_Research_GAP"
           },
           "app_cache": {
@@ -16161,7 +16161,7 @@
       "verb": "status",
       "tool_name": "history_status",
       "summary": "The permanent market history database (IP-T454): its server and size, rows per table (minute bars, daily bars, splits, news, filings), symbols covered per kind, the newest coverage, and the backfill queue.",
-      "description": "Reads the history database (ConnectionStrings__IdiotProofHistory, default IdiotProof_History on the Azure SQL server, signed in as you). Creates the schema if it is missing; never fetches data.",
+      "description": "Reads the history database (ConnectionStrings__IdiotProofHistory, default the Vault Databases entry IdiotProofHistory). Creates the schema if it is missing; never fetches data.",
       "risk": "read",
       "usage": "idiotproof history status",
       "parameters": [],

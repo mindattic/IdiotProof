@@ -2558,7 +2558,7 @@ Risk: write
 
 Parameters:
       --research              Import the gapper study's research database (daily bars, splits, news, filings, coverage ranges). (default: false)
-      --research-db <string>  Research database name on the research server (ConnectionStrings__IdiotProofResearch, default the Azure SQL server; default name IdiotProof_Research_GAP). (default: IdiotProof_Research_GAP)
+      --research-db <string>  Research database name on the research server (ConnectionStrings__IdiotProofResearch, default the Vault Databases entry IdiotProofResearch; default name IdiotProof_Research_GAP). (default: IdiotProof_Research_GAP)
       --app-cache             Import the app database's own bar cache (HistoricalBars) from the app's connection string. (default: false)
       --minutes               Import the 1-minute file store (every covered day, zero-bar days included). (default: false)
       --bar-root <string>     Minute-bar file store root (default D:\IdiotProofData\gapper-study\bars). (default: D:\\IdiotProofData\\gapper-study\\bars)
@@ -2596,7 +2596,7 @@ Examples:
 ```text
 The permanent market history database (IP-T454): its server and size, rows per table (minute bars, daily bars, splits, news, filings), symbols covered per kind, the newest coverage, and the backfill queue.
 
-Reads the history database (ConnectionStrings__IdiotProofHistory, default IdiotProof_History on the Azure SQL server, signed in as you). Creates the schema if it is missing; never fetches data.
+Reads the history database (ConnectionStrings__IdiotProofHistory, default the Vault Databases entry IdiotProofHistory). Creates the schema if it is missing; never fetches data.
 
 Usage: idiotproof history status
 Risk: read
